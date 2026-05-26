@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Destinasi Wisata Yogyakarta - Malioboro, Keraton, Prambanan, Borobudur, Merapi, dan keindahan alam lainnya.">
+  <title>Destinasi Wisata Yogyakarta Nusantara Digital City</title>
+
+    <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="assets/logojogja.png">
+  <link rel="apple-touch-icon" href="assets/logojogja.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .hero-bg {
+      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
+                  url('https://images.unsplash.com/photo-1589983091387-7a4a11234f22?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .destination-card {
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .destination-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[#0a0704] text-white overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <i class="fas fa-landmark text-3xl text-amber-400"></i>
+        <div>
+          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
+          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="sejarah.html" class="nav-link">Sejarah</a>
+        <a href="budaya.html" class="nav-link">Budaya</a>
+        <a href="kuliner.html" class="nav-link">Kuliner</a>
+        <a href="destinasi.html" class="nav-link text-amber-400">Wisata</a>
+        <a href="teknologi.html" class="nav-link">Teknologi</a>
+        <a href="peta.html" class="nav-link">Peta</a>
+      </div>
+
+      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
+        EN
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-[90vh] flex items-center relative">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
+        Destinasi Wisata<br>
+        <span class="text-amber-400">Yogyakarta</span>
+      </h1>
+      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+        Dari pusat kota yang hidup hingga keajaiban alam dan warisan dunia.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="py-20 bg-[#0a0704]">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <h2 class="text-3xl font-serif font-semibold text-center mb-16 reveal">Destinasi Unggulan</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Malioboro -->
+        <div class="destination-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Malioboro</h3>
+            <p class="text-amber-400 text-sm mb-4">Jantung Kota Yogyakarta</p>
+            <p class="text-white/70">Jalan legendaris penuh oleh-oleh, street food, seni, dan kehidupan malam yang vibrant.</p>
+          </div>
+        </div>
+
+        <!-- Keraton -->
+        <div class="destination-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1583417319070-4a13d8e9c4f4?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Keraton Yogyakarta</h3>
+            <p class="text-amber-400 text-sm mb-4">Istana Kerajaan</p>
+            <p class="text-white/70">Pusat kebudayaan Jawa yang masih aktif dengan arsitektur klasik dan upacara adat.</p>
+          </div>
+        </div>
+
+        <!-- Prambanan -->
+        <div class="destination-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1580130684518-4c6c2c2b2e2e?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Candi Prambanan</h3>
+            <p class="text-amber-400 text-sm mb-4">Warisan UNESCO</p>
+            <p class="text-white/70">Candi Hindu terbesar di Indonesia dengan relief cerita Ramayana yang megah.</p>
+          </div>
+        </div>
+
+        <!-- Borobudur -->
+        <div class="destination-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1580130684518-4c6c2c2b2e2e?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Candi Borobudur</h3>
+            <p class="text-amber-400 text-sm mb-4">Keajaiban Dunia</p>
+            <p class="text-white/70">Candi Buddha terbesar di dunia, hanya sekitar 1 jam dari Yogyakarta.</p>
+          </div>
+        </div>
+
+        <!-- Merapi -->
+        <div class="destination-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Gunung Merapi</h3>
+            <p class="text-amber-400 text-sm mb-4">Petualangan Alam</p>
+            <p class="text-white/70">Lava tour, jeep adventure, dan keindahan alam yang dramatis.</p>
+          </div>
+        </div>
+
+        <!-- Parangtritis -->
+        <div class="destination-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Pantai Parangtritis</h3>
+            <p class="text-amber-400 text-sm mb-4">Pantai Selatan</p>
+            <p class="text-white/70">Pantai ikonik dengan panorama sunset indah dan legenda Ratu Kidul.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

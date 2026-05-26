@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Budaya & Tradisi Yogyakarta - Keraton, Wayang Kulit, Batik, Gamelan, dan warisan Jawa yang masih hidup hingga kini.">
+  <title>Budaya & Tradisi Yogyakarta Nusantara Digital City</title>
+
+    <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="assets/logojogja.png">
+  <link rel="apple-touch-icon" href="assets/logojogja.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .hero-bg {
+      background: linear-gradient(rgba(10,7,4,0.7), rgba(10,7,4,0.8)), 
+                  url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .culture-card {
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .culture-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[#0a0704] text-white overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <i class="fas fa-landmark text-3xl text-amber-400"></i>
+        <div>
+          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
+          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="sejarah.html" class="nav-link">Sejarah</a>
+        <a href="budaya.html" class="nav-link text-amber-400">Budaya</a>
+        <a href="kuliner.html" class="nav-link">Kuliner</a>
+        <a href="destinasi.html" class="nav-link">Wisata</a>
+        <a href="teknologi.html" class="nav-link">Teknologi</a>
+        <a href="peta.html" class="nav-link">Peta</a>
+      </div>
+
+      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
+        EN
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-[90vh] flex items-center relative">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
+        Budaya & Tradisi<br>
+        <span class="text-amber-400">Yogyakarta</span>
+      </h1>
+      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+        Warisan Jawa yang tetap hidup dan bernafas di tengah zaman modern.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="py-20 bg-[#0a0704]">
+    <div class="max-w-6xl mx-auto px-6">
+      
+      <div class="grid md:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="md:col-span-7">
+          <div class="reveal">
+            <h2 class="text-4xl font-serif font-semibold mb-6">Keraton sebagai Pusat Kebudayaan Hidup</h2>
+            <p class="text-white/80 leading-relaxed text-lg">
+              Keraton Ngayogyakarta Hadiningrat bukan hanya simbol sejarah, melainkan pusat kebudayaan Jawa yang masih aktif hingga hari ini. 
+              Di sinilah tradisi, seni, dan falsafah Jawa terus dijaga dan diwariskan.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Right Image -->
+        <div class="md:col-span-5 reveal" style="transition-delay: 150ms">
+          <img src="https://images.unsplash.com/photo-1583417319070-4a13d8e9c4f4?auto=format&fit=crop&w=800&q=80" 
+               alt="Keraton Yogyakarta" 
+               class="rounded-3xl shadow-2xl w-full">
+        </div>
+      </div>
+
+      <!-- Culture Grid -->
+      <h2 class="text-3xl font-serif font-semibold text-center mt-24 mb-12 reveal">Kekayaan Budaya Yogyakarta</h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div class="culture-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1582600124902-3c5f1c7e2e2f?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-3">Wayang Kulit</h3>
+            <p class="text-white/70">Warisan UNESCO yang sarat makna filosofis dan pendidikan karakter.</p>
+          </div>
+        </div>
+
+        <div class="culture-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1605723247668-7d3f8e9c6e0e?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-3">Batik Yogyakarta</h3>
+            <p class="text-white/70">Motif klasik keraton seperti Parang, Sido Mukti, dan Sido Luhur dengan filosofi mendalam.</p>
+          </div>
+        </div>
+
+        <div class="culture-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1547891654-e66ed7abb858?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-3">Gamelan & Tari Klasik</h3>
+            <p class="text-white/70">Tari Bedhaya, Srimpi, dan musik gamelan yang menjadi kebanggaan kebudayaan Jawa.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upacara Adat -->
+      <div class="mt-20 glass rounded-3xl p-10 reveal">
+        <h3 class="text-2xl font-semibold mb-8 text-center">Upacara Adat Tahunan</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <h4 class="font-semibold text-xl mb-3 text-amber-400">Sekaten</h4>
+            <p class="text-white/70">Peringatan Maulid Nabi dengan gamelan sekaten dan pasar malam yang meriah.</p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-xl mb-3 text-amber-400">Garebeg Maulud, Syawal & Besar</h4>
+            <p class="text-white/70">Kirab pusaka keraton dan pembagian gunungan kepada masyarakat.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

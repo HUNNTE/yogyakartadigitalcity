@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inovasi dan Teknologi Yogyakarta - Talenta digital, startup ecosystem, dan universitas kelas dunia.">
+  <title>Teknologi & Inovasi Yogyakarta Nusantara Digital City</title>
+
+    <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="assets/logojogja.png">
+  <link rel="apple-touch-icon" href="assets/logojogja.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .hero-bg {
+      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
+                  url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .tech-card {
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tech-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[#0a0704] text-white overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <i class="fas fa-landmark text-3xl text-amber-400"></i>
+        <div>
+          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
+          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="sejarah.html" class="nav-link">Sejarah</a>
+        <a href="budaya.html" class="nav-link">Budaya</a>
+        <a href="kuliner.html" class="nav-link">Kuliner</a>
+        <a href="destinasi.html" class="nav-link">Wisata</a>
+        <a href="teknologi.html" class="nav-link text-amber-400">Teknologi</a>
+        <a href="peta.html" class="nav-link">Peta</a>
+      </div>
+
+      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
+        EN
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-[90vh] flex items-center relative">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
+        Teknologi & Inovasi<br>
+        <span class="text-amber-400">Yogyakarta</span>
+      </h1>
+      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+        Dari kota budaya menjadi pusat talenta digital dan inovasi di Nusantara.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="py-20 bg-[#0a0704]">
+    <div class="max-w-6xl mx-auto px-6">
+      
+      <!-- Highlight -->
+      <div class="glass rounded-3xl p-10 md:p-16 text-center mb-20 reveal">
+        <h2 class="text-3xl font-serif font-semibold mb-4">Yogyakarta: The Rising Tech Valley of Java</h2>
+        <p class="text-white/80 max-w-2xl mx-auto">
+          Menggabungkan kekuatan intelektual universitas ternama dengan semangat kewirausahaan anak muda.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        
+        <!-- Universitas -->
+        <div class="tech-card glass rounded-3xl p-8 reveal">
+          <div class="flex items-center gap-4 mb-6">
+            <i class="fas fa-university text-4xl text-amber-400"></i>
+            <h3 class="text-2xl font-semibold">Universitas Terkemuka</h3>
+          </div>
+          <ul class="space-y-6 text-white/80">
+            <li class="flex justify-between items-center border-b border-white/10 pb-4">
+              <span>Universitas Gadjah Mada (UGM)</span>
+              <span class="text-amber-400 font-medium">Top University Indonesia</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-white/10 pb-4">
+              <span>Universitas Islam Indonesia (UII)</span>
+              <span class="text-amber-400 font-medium">Pionir Teknologi</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span>Institut Seni Indonesia &amp; Amikom</span>
+              <span class="text-amber-400 font-medium">Kreatif & Digital</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Startup Ecosystem -->
+        <div class="tech-card glass rounded-3xl p-8 reveal" style="transition-delay: 150ms">
+          <div class="flex items-center gap-4 mb-6">
+            <i class="fas fa-rocket text-4xl text-amber-400"></i>
+            <h3 class="text-2xl font-semibold">Ekosistem Startup</h3>
+          </div>
+          <p class="text-white/80 leading-relaxed mb-6">
+            Yogyakarta sedang berkembang pesat sebagai salah satu kota startup terbesar di Indonesia setelah Jakarta dan Bandung.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="px-5 py-2 bg-white/10 rounded-full text-sm">#StartupYogya</span>
+            <span class="px-5 py-2 bg-white/10 rounded-full text-sm">#TechValley</span>
+            <span class="px-5 py-2 bg-white/10 rounded-full text-sm">#DigitalNusantara</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Innovation Pillars -->
+      <h2 class="text-3xl font-serif font-semibold text-center mt-24 mb-12 reveal">Pilar Inovasi</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="tech-card glass rounded-3xl p-8 text-center reveal">
+          <div class="text-5xl mb-6">🎓</div>
+          <h3 class="text-xl font-semibold mb-3">Digital Talent</h3>
+          <p class="text-white/70">Ribuan lulusan IT berkualitas setiap tahun dari universitas ternama.</p>
+        </div>
+        
+        <div class="tech-card glass rounded-3xl p-8 text-center reveal" style="transition-delay: 100ms">
+          <div class="text-5xl mb-6">🏢</div>
+          <h3 class="text-xl font-semibold mb-3">Innovation Hub</h3>
+          <p class="text-white/70">Technopark, co-working space, dan inkubator startup di Sleman & Bantul.</p>
+        </div>
+        
+        <div class="tech-card glass rounded-3xl p-8 text-center reveal" style="transition-delay: 200ms">
+          <div class="text-5xl mb-6">🌐</div>
+          <h3 class="text-xl font-semibold mb-3">Smart City</h3>
+          <p class="text-white/70">Penerapan teknologi untuk pelayanan publik, pariwisata, dan transportasi pintar.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sejarah Yogyakarta - Dari Perjanjian Giyanti hingga menjadi Daerah Istimewa yang penuh makna.">
+  <title>Sejarah Yogyakarta Nusantara Digital City</title>
+
+    <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="assets/logojogja.png">
+  <link rel="apple-touch-icon" href="assets/logojogja.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .hero-bg {
+      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
+                  url('https://asset.tribunnews.com/p3yuBsudUVaHFslHiSKwJoLyHBM=/1200x675/filters:upscale():quality(30):format(webp):focal(0.5x0.5:0.5x0.5)/jogja/foto/bank/originals/pedagang-di-jalan-malioboro-di-tahun-1934.jpg') center/cover fixed;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .timeline-dot {
+      width: 18px;
+      height: 18px;
+      background: #f59e0b;
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-[#0a0704] text-white overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <i class="fas fa-landmark text-3xl text-amber-400"></i>
+        <div>
+          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
+          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="sejarah.html" class="nav-link text-amber-400">Sejarah</a>
+        <a href="budaya.html" class="nav-link">Budaya</a>
+        <a href="kuliner.html" class="nav-link">Kuliner</a>
+        <a href="destinasi.html" class="nav-link">Wisata</a>
+        <a href="teknologi.html" class="nav-link">Teknologi</a>
+        <a href="peta.html" class="nav-link">Peta</a>
+      </div>
+
+      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
+        EN
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-[90vh] flex items-center relative">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
+        Sejarah<br>
+        <span class="text-amber-400">Yogyakarta</span>
+      </h1>
+      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+        Lahir dari perjanjian besar, menjadi saksi kemerdekaan, dan terus hidup hingga hari ini.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="py-20 bg-[#0a0704]">
+    <div class="max-w-4xl mx-auto px-6">
+      
+      <!-- Introduction -->
+      <div class="prose prose-invert max-w-none reveal">
+        <p class="text-lg text-white/80 leading-relaxed">
+          Yogyakarta secara resmi berdiri pada tahun <strong>1755</strong> melalui Perjanjian Giyanti yang membagi Kerajaan Mataram Islam menjadi dua kerajaan: Kasunanan Surakarta dan Kasultanan Ngayogyakarta Hadiningrat.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="mt-20">
+        <h2 class="text-3xl font-serif font-semibold mb-10 text-center reveal">Perjalanan Sejarah</h2>
+        
+        <div class="space-y-16">
+          <!-- Item 1 -->
+          <div class="flex gap-8 reveal">
+            <div class="w-20 text-right">
+              <div class="text-amber-400 font-bold">1755</div>
+            </div>
+            <div class="flex-1 border-l-2 border-amber-400/30 pl-8 relative">
+              <div class="timeline-dot absolute -left-[9px] top-1.5 rounded-full"></div>
+              <h3 class="text-xl font-semibold">Perjanjian Giyanti &amp; Pendirian Keraton</h3>
+              <p class="text-white/70 mt-3">
+                Pangeran Mangkubumi dinobatkan sebagai Sri Sultan Hamengku Buwono I dan mendirikan Keraton Yogyakarta sebagai pusat pemerintahan dan kebudayaan Jawa.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex gap-8 reveal">
+            <div class="w-20 text-right">
+              <div class="text-amber-400 font-bold">1945 - 1949</div>
+            </div>
+            <div class="flex-1 border-l-2 border-amber-400/30 pl-8 relative">
+              <div class="timeline-dot absolute -left-[9px] top-1.5 rounded-full"></div>
+              <h3 class="text-xl font-semibold">Ibu Kota Republik Indonesia</h3>
+              <p class="text-white/70 mt-3">
+                Yogyakarta menjadi ibu kota sementara Republik Indonesia saat Jakarta diduduki Belanda. Sri Sultan Hamengku Buwono IX dan Paku Alam VIII mendukung penuh perjuangan kemerdekaan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex gap-8 reveal">
+            <div class="w-20 text-right">
+              <div class="text-amber-400 font-bold">1950</div>
+            </div>
+            <div class="flex-1 border-l-2 border-amber-400/30 pl-8 relative">
+              <div class="timeline-dot absolute -left-[9px] top-1.5 rounded-full"></div>
+              <h3 class="text-xl font-semibold">Daerah Istimewa Yogyakarta</h3>
+              <p class="text-white/70 mt-3">
+                Yogyakarta resmi menjadi Daerah Istimewa dengan Sultan sebagai Gubernur seumur hidup — status yang masih berlaku hingga saat ini.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="mt-24 glass rounded-3xl p-10 reveal">
+        <h3 class="text-2xl font-semibold mb-6">Sri Sultan Hamengku Buwono I</h3>
+        <p class="text-white/80 leading-relaxed">
+          Pendiri Kasultanan Yogyakarta yang visioner. Beliau tidak hanya mendirikan keraton, tetapi juga membangun fondasi kebudayaan Jawa yang kuat dan harmonis dengan nilai-nilai Islam.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

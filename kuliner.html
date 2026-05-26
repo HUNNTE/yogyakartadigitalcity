@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kuliner Khas Yogyakarta - Gudeg, Bakpia, Kopi Joss, Ayam Kalasan dan berbagai cita rasa autentik yang melegenda.">
+  <title>Kuliner Khas Yogyakarta Nusantara Digital City</title>
+
+    <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="assets/logojogja.png">
+  <link rel="apple-touch-icon" href="assets/logojogja.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .hero-bg {
+      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
+                  url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .food-card {
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .food-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[#0a0704] text-white overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <i class="fas fa-landmark text-3xl text-amber-400"></i>
+        <div>
+          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
+          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="sejarah.html" class="nav-link">Sejarah</a>
+        <a href="budaya.html" class="nav-link">Budaya</a>
+        <a href="kuliner.html" class="nav-link text-amber-400">Kuliner</a>
+        <a href="destinasi.html" class="nav-link">Wisata</a>
+        <a href="teknologi.html" class="nav-link">Teknologi</a>
+        <a href="peta.html" class="nav-link">Peta</a>
+      </div>
+
+      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
+        EN
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-[90vh] flex items-center relative">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
+        Kuliner Khas<br>
+        <span class="text-amber-400">Yogyakarta</span>
+      </h1>
+      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+        Rasa autentik yang melegenda, dari gudeg hangat hingga kopi joss yang ikonik.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="py-20 bg-[#0a0704]">
+    <div class="max-w-6xl mx-auto px-6">
+      
+      <h2 class="text-3xl font-serif font-semibold text-center mb-16 reveal">Hidangan Legendaris</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Gudeg -->
+        <div class="food-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Gudeg</h3>
+            <p class="text-amber-400 text-sm mb-4">Hidangan Andalan Yogyakarta</p>
+            <p class="text-white/70">Nangka muda dimasak santan dengan rempah khas hingga empuk, disajikan dengan krecek, telur, dan ayam opor.</p>
+          </div>
+        </div>
+
+        <!-- Bakpia -->
+        <div class="food-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1627308595229-5e8c4c0f0f0f?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Bakpia Pathok</h3>
+            <p class="text-amber-400 text-sm mb-4">Oleh-oleh Wajib</p>
+            <p class="text-white/70">Kue kering isi kacang hijau manis yang renyah di luar, legit di dalam. Ikon oleh-oleh Yogyakarta.</p>
+          </div>
+        </div>
+
+        <!-- Kopi Joss -->
+        <div class="food-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Kopi Joss</h3>
+            <p class="text-amber-400 text-sm mb-4">Minuman Ikonik</p>
+            <p class="text-white/70">Kopi hitam panas dengan arang menyala di tengahnya. Memberi sensasi smoky yang unik.</p>
+          </div>
+        </div>
+
+        <!-- Ayam Kalasan -->
+        <div class="food-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1604500703482-8a8a0f8b0f0f?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Ayam Kalasan</h3>
+            <p class="text-amber-400 text-sm mb-4">Kuliner Keraton</p>
+            <p class="text-white/70">Ayam kampung dimasak dengan bumbu ketumbar dan gula merah, digoreng hingga renyah.</p>
+          </div>
+        </div>
+
+        <!-- Wedang Uwuh -->
+        <div class="food-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Wedang Uwuh</h3>
+            <p class="text-amber-400 text-sm mb-4">Minuman Herbal</p>
+            <p class="text-white/70">Ramuan jahe, kayu manis, cengkeh, dan berbagai rempah alami yang menghangatkan tubuh.</p>
+          </div>
+        </div>
+
+        <!-- Nasi Kucing -->
+        <div class="food-card glass rounded-3xl overflow-hidden">
+          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-2">Nasi Kucing & Oseng Mercon</h3>
+            <p class="text-amber-400 text-sm mb-4">Street Food Legendaris</p>
+            <p class="text-white/70">Porsi kecil nasi dengan lauk pedas yang cocok dinikmati di angkringan malam hari.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rekomendasi Tempat -->
+      <div class="mt-20 glass rounded-3xl p-10 reveal">
+        <h3 class="text-2xl font-semibold text-center mb-8">Rekomendasi Tempat Kuliner</h3>
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+          <div>
+            <p class="font-semibold text-amber-400">Gudeg Mbah Lindu</p>
+            <p class="text-white/60 text-sm">Gudeg legendaris sejak 1950an</p>
+          </div>
+          <div>
+            <p class="font-semibold text-amber-400">Bakpia Pathok 25</p>
+            <p class="text-white/60 text-sm">Paling autentik & terkenal</p>
+          </div>
+          <div>
+            <p class="font-semibold text-amber-400">Angkringan Lik Man</p>
+            <p class="text-white/60 text-sm">Nasi Kucing & Kopi Joss</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

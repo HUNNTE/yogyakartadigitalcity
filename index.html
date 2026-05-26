@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yogyakarta • Harmoni Budaya Jawa dan Inovasi Digital">
+  <title>Yogyakarta Nusantara Digital City</title>
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="assets/logojogja.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root { --amber: #f59e0b; }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #050402;
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(5,4,2,0.75), rgba(5,4,2,0.85)),
+                  url('https://images.unsplash.com/photo-1589983091387-7a4a11234f22?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+    }
+
+    .heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(80px);
+      transition: all 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.4s ease;
+    }
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: var(--amber);
+      transition: width 0.4s ease;
+    }
+    .nav-link:hover:after { width: 100%; }
+  </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <i class="fas fa-landmark text-3xl text-amber-400"></i>
+        <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
+      </a>
+
+      <div class="hidden md:flex gap-10 text-sm font-medium">
+        <a href="index.html" class="nav-link text-amber-400">HOME</a>
+        <a href="sejarah.html" class="nav-link">SEJARAH</a>
+        <a href="budaya.html" class="nav-link">BUDAYA</a>
+        <a href="kuliner.html" class="nav-link">KULINER</a>
+        <a href="destinasi.html" class="nav-link">WISATA</a>
+        <a href="teknologi.html" class="nav-link">TEKNOLOGI</a>
+        <a href="peta.html" class="nav-link">PETA</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO CINEMATIC -->
+  <section class="hero relative">
+    <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+      <p class="uppercase tracking-[6px] text-amber-400 text-sm mb-6 reveal">NUSANTARA DIGITAL CITY</p>
+      
+      <h1 class="heading text-white leading-none mb-8 reveal" style="transition-delay: 200ms">
+        YOGYAKARTA
+      </h1>
+      
+      <p class="text-2xl md:text-3xl text-white/90 max-w-3xl mx-auto reveal" style="transition-delay: 400ms">
+        Di mana masa lalu masih bernyawa,<br>
+        dan masa depan sudah dimulai.
+      </p>
+
+      <div class="mt-16 reveal" style="transition-delay: 600ms">
+        <a href="destinasi.html" 
+           class="inline-flex items-center gap-4 px-10 py-6 bg-white text-black font-semibold rounded-full text-lg hover:scale-105 transition-all group">
+          MULAI JELAJAHI
+          <span class="group-hover:translate-x-2 transition">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/60 text-sm tracking-widest flex flex-col items-center">
+      SCROLL TO DISCOVER
+      <i class="fas fa-chevron-down mt-3 text-xl animate-bounce"></i>
+    </div>
+  </section>
+
+  <!-- STATISTICS -->
+  <section class="py-20 bg-black">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+      <div class="reveal" id="stat1">
+        <h3 class="text-6xl font-serif font-bold text-amber-400">1755</h3>
+        <p class="mt-3 text-white/60">Tahun Pendirian</p>
+      </div>
+      <div class="reveal" id="stat2">
+        <h3 class="text-6xl font-serif font-bold text-amber-400">2</h3>
+        <p class="mt-3 text-white/60">Warisan UNESCO</p>
+      </div>
+      <div class="reveal" id="stat3">
+        <h3 class="text-6xl font-serif font-bold text-amber-400">65K+</h3>
+        <p class="mt-3 text-white/60">Talenta Digital</p>
+      </div>
+      <div class="reveal" id="stat4">
+        <h3 class="text-6xl font-serif font-bold text-amber-400">8.2M</h3>
+        <p class="mt-3 text-white/60">Wisatawan / Tahun</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE -->
+  <section class="py-24 bg-black">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-5xl font-serif font-bold text-center mb-20 reveal">Esensi Kota Istimewa</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="reveal group">
+          <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://images.unsplash.com/photo-1565992441121-4367c2967103')"></div>
+          <h3 class="text-2xl font-semibold">Budaya yang Hidup</h3>
+        </div>
+        <div class="reveal group" style="transition-delay: 150ms">
+          <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://images.unsplash.com/photo-1603133872878-684f208fb84b')"></div>
+          <h3 class="text-2xl font-semibold">Kuliner Legendaris</h3>
+        </div>
+        <div class="reveal group" style="transition-delay: 300ms">
+          <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa')"></div>
+          <h3 class="text-2xl font-semibold">Inovasi Digital</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Reveal on Scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Counter Animation
+    function countUp(el, target) {
+      let count = 0;
+      const duration = 2000;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        count += step;
+        if (count >= target) {
+          el.textContent = target.toLocaleString('id-ID') + (target > 1000 ? "+" : "");
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(count).toLocaleString('id-ID');
+        }
+      }, 16);
+    }
+
+    const statObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        countUp(document.getElementById('stat1').querySelector('h3'), 1755);
+        countUp(document.getElementById('stat2').querySelector('h3'), 2);
+        countUp(document.getElementById('stat3').querySelector('h3'), 65000);
+        countUp(document.getElementById('stat4').querySelector('h3'), 8200000);
+        statObserver.disconnect();
+      }
+    }, { threshold: 0.6 });
+
+    statObserver.observe(document.querySelector('section.py-20'));
+  </script>
+</body>
+</html>
