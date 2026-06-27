@@ -4,182 +4,339 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Peta Interaktif Yogyakarta - Jelajahi destinasi wisata, kuliner, dan lokasi penting di Kota Yogyakarta.">
-  <title>Peta Interaktif Yogyakarta Nusantara Digital City</title>
+  <title>Peta - Yogyakarta Nusantara Digital City</title>
 
-    <!-- FAVICON -->
   <link rel="icon" type="image/png" href="assets/logojogja.png">
-  <link rel="apple-touch-icon" href="assets/logojogja.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
-    .hero-bg {
-      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
-                  url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8c97a;
+      --ink:     #08070a;
+      --muted:   rgba(255,255,255,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--ink); color: #fff;
+      overflow-x: hidden;
     }
 
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.5s, padding 0.5s;
+    }
+    .navbar.scrolled {
+      background: rgba(8,7,10,0.92);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-wordmark {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.12em; color: #fff; text-decoration: none;
+    }
+    .nav-wordmark span { color: var(--gold); }
+    .nav-link {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      position: relative; transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 1px; background: var(--gold); transition: width 0.35s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 2px; overflow: hidden;
+    }
+    .lang-toggle button {
+      padding: 0.35rem 0.7rem; background: transparent;
+      color: rgba(255,255,255,0.45); border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      transition: background 0.25s, color 0.25s;
+    }
+    .lang-toggle button.active { background: var(--gold); color: var(--ink); font-weight: 600; }
+    .lang-toggle .divider { width: 1px; height: 28px; background: rgba(201,168,76,0.3); }
+
+    /* ── PAGE HEADER (no hero image — map is the hero) ── */
+    .page-header {
+      padding: 10rem 1.5rem 5rem;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .display {
+      font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+    }
+    .gold-rule { display: block; width: 60px; height: 1px; background: var(--gold); margin: 0 auto; }
+
+    /* ── MAP ── */
+    .map-wrap {
+      position: relative;
+      border: 1px solid rgba(201,168,76,0.15);
+      overflow: hidden;
+    }
+    .map-wrap iframe { display: block; }
+
+    /* ── LOCATION CARDS ── */
+    .loc-card {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .loc-card:hover {
+      background: rgba(201,168,76,0.06);
+      border-color: rgba(201,168,76,0.25);
+      transform: translateX(4px);
+    }
+    .loc-icon {
+      width: 2.5rem; height: 2.5rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 2px; shrink: 0;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .loc-tag {
+      font-size: 0.6rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ── REVEAL ── */
     .reveal {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+      opacity: 0; transform: translateY(48px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .glass {
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.1);
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; opacity: 1; transform: none; }
     }
+    @media (max-width: 767px) { .nav-links { display: none !important; } }
   </style>
 </head>
-<body class="bg-[#0a0704] text-white overflow-x-hidden">
+<body>
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <i class="fas fa-landmark text-3xl text-amber-400"></i>
-        <div>
-          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
-          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
-        </div>
-      </a>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-wordmark">YOGYA<span>KARTA</span></a>
 
-      <div class="hidden md:flex gap-8 text-sm font-medium">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="sejarah.html" class="nav-link">Sejarah</a>
-        <a href="budaya.html" class="nav-link">Budaya</a>
-        <a href="kuliner.html" class="nav-link">Kuliner</a>
-        <a href="destinasi.html" class="nav-link">Wisata</a>
-        <a href="teknologi.html" class="nav-link">Teknologi</a>
-        <a href="peta.html" class="nav-link text-amber-400">Peta</a>
-      </div>
+    <div class="nav-links hidden md:flex gap-10">
+      <a href="index.html"     class="nav-link"        data-id="Home"      data-en="Home">Home</a>
+      <a href="sejarah.html"   class="nav-link"        data-id="Sejarah"   data-en="History">Sejarah</a>
+      <a href="budaya.html"    class="nav-link"         data-id="Budaya"    data-en="Culture">Budaya</a>
+      <a href="kuliner.html"   class="nav-link"         data-id="Kuliner"   data-en="Cuisine">Kuliner</a>
+      <a href="destinasi.html" class="nav-link"         data-id="Wisata"    data-en="Tourism">Wisata</a>
+      <a href="teknologi.html" class="nav-link"         data-id="Teknologi" data-en="Technology">Teknologi</a>
+      <a href="peta.html"      class="nav-link active"  data-id="Peta"      data-en="Map">Peta</a>
+    </div>
 
-      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
-        EN
-      </button>
+    <div class="lang-toggle">
+      <button id="btnID" class="active" onclick="setLang('id')">ID</button>
+      <div class="divider"></div>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero-bg min-h-[90vh] flex items-center relative">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
-        Peta Interaktif<br>
-        <span class="text-amber-400">Yogyakarta</span>
-      </h1>
-      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
-        Jelajahi seluruh destinasi wisata, kuliner, dan tempat penting di Yogyakarta dengan mudah.
-      </p>
-    </div>
-  </section>
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <p class="eyebrow reveal mb-5"
+       data-id="Jelajahi · Temukan · Rencanakan"
+       data-en="Explore · Discover · Plan">
+      Jelajahi · Temukan · Rencanakan
+    </p>
+    <span class="gold-rule reveal" style="transition-delay:80ms; margin-bottom:1.5rem; display:block"></span>
+    <h1 class="display reveal" style="transition-delay:160ms"
+        data-id="Peta<br><span style='color:var(--gold)'>Yogyakarta</span>"
+        data-en="Map of<br><span style='color:var(--gold)'>Yogyakarta</span>">
+      Peta<br><span style="color:var(--gold)">Yogyakarta</span>
+    </h1>
+    <p class="reveal mt-6 text-white/60 max-w-xl mx-auto leading-relaxed"
+       style="transition-delay:280ms; font-weight:300"
+       data-id="Jelajahi seluruh destinasi wisata, kuliner, dan tempat penting di Yogyakarta dengan mudah."
+       data-en="Easily explore all tourist destinations, culinary spots, and key locations across Yogyakarta.">
+      Jelajahi seluruh destinasi wisata, kuliner, dan tempat penting di Yogyakarta dengan mudah.
+    </p>
+  </div>
 
-  <!-- GOOGLE MAPS -->
-  <section class="py-12 bg-[#0a0704]">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="glass rounded-3xl overflow-hidden shadow-2xl">
-        <iframe 
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.632098057!2d110.367512!3d-7.801367!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a5784a7b5b5b5%3A0x8f5b5b5b5b5b5b5b!2sYogyakarta%2C%20Special%20Region%20of%20Yogyakarta!5e0!3m2!1sen!2sid!4v1730000000000" 
-          width="100%" 
-          height="650" 
-          style="border:0;" 
-          allowfullscreen="" 
-          loading="lazy" 
+  <!-- MAP -->
+  <section class="pb-8 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="map-wrap reveal" style="border-radius:4px">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.632098057!2d110.367512!3d-7.801367!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a5784a7b5b5b5%3A0x8f5b5b5b5b5b5b5b!2sYogyakarta%2C%20Special%20Region%20of%20Yogyakarta!5e0!3m2!1sen!2sid!4v1730000000000"
+          width="100%" height="600"
+          style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(0.85) saturate(0.9);"
+          allowfullscreen="" loading="lazy"
           referrerpolicy="no-referrer-when-downgrade">
         </iframe>
       </div>
     </div>
   </section>
 
-  <!-- Lokasi Populer -->
-  <section class="py-20 bg-[#0a0704]">
-    <div class="max-w-6xl mx-auto px-6">
-      <h2 class="text-3xl font-serif font-semibold text-center mb-12 reveal">Destinasi Utama</h2>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="glass rounded-3xl p-6 flex gap-5 reveal">
-          <div class="text-4xl">🏛️</div>
+  <!-- LOKASI POPULER -->
+  <section class="py-20 bg-[#08070a]">
+    <div class="max-w-5xl mx-auto px-6">
+
+      <div class="text-center mb-14 reveal">
+        <p class="eyebrow mb-3" data-id="Titik Penting" data-en="Key Locations">Titik Penting</p>
+        <h2 class="font-['Montserrat'] text-4xl md:text-5xl font-bold"
+            data-id="Destinasi Utama" data-en="Main Destinations">
+          Destinasi Utama
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3">
+
+        <div class="loc-card reveal" style="border-radius:4px"
+             onclick="window.open('https://maps.google.com/?q=Keraton+Yogyakarta','_blank')">
+          <div class="loc-icon">🏛️</div>
           <div>
-            <h4 class="font-semibold">Keraton Yogyakarta</h4>
-            <p class="text-white/60 text-sm">Pusat budaya dan pemerintahan</p>
+            <p class="loc-tag mb-1" data-id="Budaya · Sejarah" data-en="Culture · History">Budaya · Sejarah</p>
+            <h4 class="font-['Montserrat'] font-semibold mb-1"
+                data-id="Keraton Yogyakarta" data-en="Yogyakarta Palace">Keraton Yogyakarta</h4>
+            <p class="text-white/50 text-sm"
+               data-id="Pusat budaya dan pemerintahan Kasultanan" data-en="Cultural and governmental center of the Sultanate">
+              Pusat budaya dan pemerintahan Kasultanan
+            </p>
           </div>
+          <i class="fas fa-arrow-up-right-from-square text-white/20 ml-auto text-xs mt-1"></i>
         </div>
-        
-        <div class="glass rounded-3xl p-6 flex gap-5 reveal" style="transition-delay: 100ms">
-          <div class="text-4xl">🛕</div>
+
+        <div class="loc-card reveal" style="border-radius:4px; transition-delay:60ms"
+             onclick="window.open('https://maps.google.com/?q=Candi+Prambanan','_blank')">
+          <div class="loc-icon">🛕</div>
           <div>
-            <h4 class="font-semibold">Candi Prambanan</h4>
-            <p class="text-white/60 text-sm">Candi Hindu terbesar di Indonesia</p>
+            <p class="loc-tag mb-1" data-id="UNESCO · Hindu" data-en="UNESCO · Hindu">UNESCO · Hindu</p>
+            <h4 class="font-['Montserrat'] mb-1"
+                data-id="Candi Prambanan" data-en="Prambanan Temple">Candi Prambanan</h4>
+            <p class="text-white/50 text-sm"
+               data-id="Candi Hindu terbesar di Indonesia" data-en="The largest Hindu temple in Indonesia">
+              Candi Hindu terbesar di Indonesia
+            </p>
           </div>
+          <i class="fas fa-arrow-up-right-from-square text-white/20 ml-auto text-xs mt-1"></i>
         </div>
-        
-        <div class="glass rounded-3xl p-6 flex gap-5 reveal" style="transition-delay: 200ms">
-          <div class="text-4xl">🗼</div>
+
+        <div class="loc-card reveal" style="border-radius:4px; transition-delay:120ms"
+             onclick="window.open('https://maps.google.com/?q=Malioboro+Yogyakarta','_blank')">
+          <div class="loc-icon">🛍️</div>
           <div>
-            <h4 class="font-semibold">Malioboro</h4>
-            <p class="text-white/60 text-sm">Jantung kota & pusat oleh-oleh</p>
+            <p class="loc-tag mb-1" data-id="Ikonik · Belanja" data-en="Iconic · Shopping">Ikonik · Belanja</p>
+            <h4 class="font-['Montserrat'] font-semibold mb-1"
+                data-id="Jalan Malioboro" data-en="Malioboro Street">Jalan Malioboro</h4>
+            <p class="text-white/50 text-sm"
+               data-id="Jantung kota, pusat oleh-oleh dan street food" data-en="Heart of the city, souvenir hub and street food mecca">
+              Jantung kota, pusat oleh-oleh dan street food
+            </p>
           </div>
+          <i class="fas fa-arrow-up-right-from-square text-white/20 ml-auto text-xs mt-1"></i>
         </div>
-        
-        <div class="glass rounded-3xl p-6 flex gap-5 reveal" style="transition-delay: 300ms">
-          <div class="text-4xl">🌋</div>
+
+        <div class="loc-card reveal" style="border-radius:4px; transition-delay:180ms"
+             onclick="window.open('https://maps.google.com/?q=Gunung+Merapi+Yogyakarta','_blank')">
+          <div class="loc-icon">🌋</div>
           <div>
-            <h4 class="font-semibold">Gunung Merapi</h4>
-            <p class="text-white/60 text-sm">Petualangan & keindahan alam</p>
+            <p class="loc-tag mb-1" data-id="Alam · Petualangan" data-en="Nature · Adventure">Alam · Petualangan</p>
+            <h4 class="font-['Montserrat'] font-semibold mb-1"
+                data-id="Gunung Merapi" data-en="Mount Merapi">Gunung Merapi</h4>
+            <p class="text-white/50 text-sm"
+               data-id="Lava tour dan keindahan alam yang dramatis" data-en="Lava tour and dramatic natural scenery">
+              Lava tour dan keindahan alam yang dramatis
+            </p>
           </div>
+          <i class="fas fa-arrow-up-right-from-square text-white/20 ml-auto text-xs mt-1"></i>
         </div>
-        
-        <div class="glass rounded-3xl p-6 flex gap-5 reveal" style="transition-delay: 400ms">
-          <div class="text-4xl">🏯</div>
+
+        <div class="loc-card reveal" style="border-radius:4px; transition-delay:240ms"
+             onclick="window.open('https://maps.google.com/?q=Candi+Borobudur','_blank')">
+          <div class="loc-icon">🏯</div>
           <div>
-            <h4 class="font-semibold">Candi Borobudur</h4>
-            <p class="text-white/60 text-sm">Candi Buddha terbesar di dunia</p>
+            <p class="loc-tag mb-1" data-id="UNESCO · Buddha" data-en="UNESCO · Buddhist">UNESCO · Buddha</p>
+            <h4 class="font-['Montserrat'] font-semibold mb-1"
+                data-id="Candi Borobudur" data-en="Borobudur Temple">Candi Borobudur</h4>
+            <p class="text-white/50 text-sm"
+               data-id="Candi Buddha terbesar di dunia, ~1 jam dari kota" data-en="Largest Buddhist temple in the world, ~1hr from the city">
+              Candi Buddha terbesar di dunia, ~1 jam dari kota
+            </p>
           </div>
+          <i class="fas fa-arrow-up-right-from-square text-white/20 ml-auto text-xs mt-1"></i>
         </div>
-        
-        <div class="glass rounded-3xl p-6 flex gap-5 reveal" style="transition-delay: 500ms">
-          <div class="text-4xl">🏖️</div>
+
+        <div class="loc-card reveal" style="border-radius:4px; transition-delay:300ms"
+             onclick="window.open('https://maps.google.com/?q=Pantai+Parangtritis','_blank')">
+          <div class="loc-icon">🏖️</div>
           <div>
-            <h4 class="font-semibold">Pantai Parangtritis</h4>
-            <p class="text-white/60 text-sm">Pantai selatan yang legendaris</p>
+            <p class="loc-tag mb-1" data-id="Pantai · Legenda" data-en="Beach · Legend">Pantai · Legenda</p>
+            <h4 class="font-['Montserrat'] font-semibold mb-1"
+                data-id="Pantai Parangtritis" data-en="Parangtritis Beach">Pantai Parangtritis</h4>
+            <p class="text-white/50 text-sm"
+               data-id="Pantai selatan ikonik dengan legenda Ratu Kidul" data-en="Iconic southern beach with the legend of the Queen of the South">
+              Pantai selatan ikonik dengan legenda Ratu Kidul
+            </p>
           </div>
+          <i class="fas fa-arrow-up-right-from-square text-white/20 ml-auto text-xs mt-1"></i>
         </div>
+
       </div>
     </div>
   </section>
 
   <script src="js/main.js"></script>
   <script>
-    // Reveal Animation
+    // ── Navbar ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Reveal ──
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting)
           setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        }
       });
-    }, { threshold: 0.15 });
-
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Language Toggle ──
+    let currentLang = localStorage.getItem('lang') || 'id';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('btnID').classList.toggle('active', lang === 'id');
+      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-id][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function setLang(lang) { applyLang(lang); }
+    applyLang(currentLang);
   </script>
 </body>
 </html>

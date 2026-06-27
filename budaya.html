@@ -4,169 +4,347 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Budaya & Tradisi Yogyakarta - Keraton, Wayang Kulit, Batik, Gamelan, dan warisan Jawa yang masih hidup hingga kini.">
-  <title>Budaya & Tradisi Yogyakarta Nusantara Digital City</title>
+  <title>Budaya - Yogyakarta Nusantara Digital City</title>
 
-    <!-- FAVICON -->
   <link rel="icon" type="image/png" href="assets/logojogja.png">
-  <link rel="apple-touch-icon" href="assets/logojogja.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8c97a;
+      --ink:     #08070a;
+      --muted:   rgba(255,255,255,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--ink); color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.5s, padding 0.5s;
+    }
+    .navbar.scrolled {
+      background: rgba(8,7,10,0.92);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-wordmark {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.12em; color: #fff; text-decoration: none;
+    }
+    .nav-wordmark span { color: var(--gold); }
+    .nav-link {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      position: relative; transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.35s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 2px; overflow: hidden;
+    }
+    .lang-toggle button {
+      padding: 0.35rem 0.7rem; background: transparent;
+      color: rgba(255,255,255,0.45); border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      transition: background 0.25s, color 0.25s;
+    }
+    .lang-toggle button.active { background: var(--gold); color: var(--ink); font-weight: 600; }
+    .lang-toggle .divider { width: 1px; height: 28px; background: rgba(201,168,76,0.3); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
     .hero-bg {
-      background: linear-gradient(rgba(10,7,4,0.7), rgba(10,7,4,0.8)), 
-                  url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+      transform: scale(1.06);
+      transition: transform 8s ease-out;
+      filter: brightness(0.5);
     }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(8,7,10,0.2) 0%, rgba(8,7,10,0.6) 60%, rgba(8,7,10,1) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 1.5rem; max-width: 860px;
+    }
+    .eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .display {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+    }
+    .gold-rule { display: block; width: 60px; height: 1px; background: var(--gold); margin: 0 auto; }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .glass {
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
+    /* ── CULTURE CARDS ── */
     .culture-card {
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1),
+                  box-shadow 0.5s cubic-bezier(0.4,0,0.2,1),
+                  border-color 0.4s;
     }
     .culture-card:hover {
-      transform: translateY(-15px);
-      box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.25);
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px -15px rgba(201,168,76,0.2);
+      border-color: rgba(201,168,76,0.3);
     }
+    .culture-card .card-img {
+      height: 16rem; overflow: hidden; position: relative;
+    }
+    .culture-card .card-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 0.7s cubic-bezier(0.25,0.1,0.25,1);
+    }
+    .culture-card:hover .card-bg { transform: scale(1.06); }
+
+    /* ── GLASS ── */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(48px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; opacity: 1; transform: none; }
+      .hero-bg { transition: none; }
+    }
+    @media (max-width: 767px) { .nav-links { display: none !important; } }
   </style>
 </head>
-<body class="bg-[#0a0704] text-white overflow-x-hidden">
+<body>
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <i class="fas fa-landmark text-3xl text-amber-400"></i>
-        <div>
-          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
-          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
-        </div>
-      </a>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-wordmark">YOGYA<span>KARTA</span></a>
 
-      <div class="hidden md:flex gap-8 text-sm font-medium">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="sejarah.html" class="nav-link">Sejarah</a>
-        <a href="budaya.html" class="nav-link text-amber-400">Budaya</a>
-        <a href="kuliner.html" class="nav-link">Kuliner</a>
-        <a href="destinasi.html" class="nav-link">Wisata</a>
-        <a href="teknologi.html" class="nav-link">Teknologi</a>
-        <a href="peta.html" class="nav-link">Peta</a>
-      </div>
+    <div class="nav-links hidden md:flex gap-10">
+      <a href="index.html"     class="nav-link"        data-id="Home"      data-en="Home">Home</a>
+      <a href="sejarah.html"   class="nav-link"        data-id="Sejarah"   data-en="History">Sejarah</a>
+      <a href="budaya.html"    class="nav-link active"  data-id="Budaya"    data-en="Culture">Budaya</a>
+      <a href="kuliner.html"   class="nav-link"         data-id="Kuliner"   data-en="Cuisine">Kuliner</a>
+      <a href="destinasi.html" class="nav-link"         data-id="Wisata"    data-en="Tourism">Wisata</a>
+      <a href="teknologi.html" class="nav-link"         data-id="Teknologi" data-en="Technology">Teknologi</a>
+      <a href="peta.html"      class="nav-link"         data-id="Peta"      data-en="Map">Peta</a>
+    </div>
 
-      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
-        EN
-      </button>
+    <div class="lang-toggle">
+      <button id="btnID" class="active" onclick="setLang('id')">ID</button>
+      <div class="divider"></div>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero-bg min-h-[90vh] flex items-center relative">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
-        Budaya & Tradisi<br>
-        <span class="text-amber-400">Yogyakarta</span>
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal mb-6"
+         data-id="Warisan · Tradisi · Identitas"
+         data-en="Heritage · Tradition · Identity">
+        Warisan · Tradisi · Identitas
+      </p>
+      <span class="gold-rule reveal" style="transition-delay:100ms; margin-bottom:1.5rem; display:block"></span>
+      <h1 class="display reveal" style="transition-delay:200ms"
+          data-id="Budaya<br><span style='color:var(--gold)'>Yogyakarta</span>"
+          data-en="Culture of<br><span style='color:var(--gold)'>Yogyakarta</span>">
+        Budaya<br><span style="color:var(--gold)">Yogyakarta</span>
       </h1>
-      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+      <p class="reveal mt-8 text-white/65 text-lg leading-relaxed max-w-2xl mx-auto"
+         style="transition-delay:380ms; font-weight:300"
+         data-id="Warisan Jawa yang tetap hidup dan bernafas di tengah zaman modern."
+         data-en="A Javanese heritage that continues to live and breathe in the modern age.">
         Warisan Jawa yang tetap hidup dan bernafas di tengah zaman modern.
       </p>
     </div>
   </section>
 
   <!-- MAIN CONTENT -->
-  <section class="py-20 bg-[#0a0704]">
+  <section class="py-24 bg-[#08070a]">
     <div class="max-w-6xl mx-auto px-6">
-      
-      <div class="grid md:grid-cols-12 gap-12 items-center">
-        <!-- Left Content -->
-        <div class="md:col-span-7">
-          <div class="reveal">
-            <h2 class="text-4xl font-serif font-semibold mb-6">Keraton sebagai Pusat Kebudayaan Hidup</h2>
-            <p class="text-white/80 leading-relaxed text-lg">
-              Keraton Ngayogyakarta Hadiningrat bukan hanya simbol sejarah, melainkan pusat kebudayaan Jawa yang masih aktif hingga hari ini. 
-              Di sinilah tradisi, seni, dan falsafah Jawa terus dijaga dan diwariskan.
-            </p>
-          </div>
+
+      <!-- Keraton Feature -->
+      <div class="grid md:grid-cols-12 gap-12 items-center mb-28">
+        <div class="md:col-span-7 reveal">
+          <p class="eyebrow mb-4"
+             data-id="Jantung Kebudayaan"
+             data-en="Heart of Culture">Jantung Kebudayaan</p>
+          <h2 class="font-['Montserrat'] text-4xl md:text-5xl font-bold mb-6 leading-tight"
+              data-id="Keraton sebagai Pusat Kebudayaan Hidup"
+              data-en="The Palace as a Living Cultural Center">
+            Keraton sebagai Pusat Kebudayaan Hidup
+          </h2>
+          <p class="text-white/65 leading-relaxed"
+             data-id="Keraton Ngayogyakarta Hadiningrat bukan hanya simbol sejarah, melainkan pusat kebudayaan Jawa yang masih aktif hingga hari ini. Di sinilah tradisi, seni, dan falsafah Jawa terus dijaga dan diwariskan dari generasi ke generasi."
+             data-en="The Ngayogyakarta Hadiningrat Palace is not merely a historical symbol, but an active center of Javanese culture to this day. Here, Javanese traditions, arts, and philosophy are continually preserved and passed down from generation to generation.">
+            Keraton Ngayogyakarta Hadiningrat bukan hanya simbol sejarah, melainkan pusat kebudayaan Jawa yang masih aktif hingga hari ini. Di sinilah tradisi, seni, dan falsafah Jawa terus dijaga dan diwariskan dari generasi ke generasi.
+          </p>
         </div>
-        
-        <!-- Right Image -->
-        <div class="md:col-span-5 reveal" style="transition-delay: 150ms">
-          <img src="https://images.unsplash.com/photo-1583417319070-4a13d8e9c4f4?auto=format&fit=crop&w=800&q=80" 
-               alt="Keraton Yogyakarta" 
-               class="rounded-3xl shadow-2xl w-full">
+        <div class="md:col-span-5 reveal" style="transition-delay:150ms">
+          <div style="height:26rem; overflow:hidden; border-radius:4px; border: 1px solid rgba(201,168,76,0.15)">
+            <img src="https://images.unsplash.com/photo-1583417319070-4a13d8e9c4f4?auto=format&fit=crop&w=800&q=80"
+                 alt="Keraton Yogyakarta"
+                 style="width:100%; height:100%; object-fit:cover; transition: transform 0.8s ease"
+                 onmouseover="this.style.transform='scale(1.05)'"
+                 onmouseout="this.style.transform='scale(1)'">
+          </div>
         </div>
       </div>
 
-      <!-- Culture Grid -->
-      <h2 class="text-3xl font-serif font-semibold text-center mt-24 mb-12 reveal">Kekayaan Budaya Yogyakarta</h2>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <div class="culture-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1582600124902-3c5f1c7e2e2f?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-3">Wayang Kulit</h3>
-            <p class="text-white/70">Warisan UNESCO yang sarat makna filosofis dan pendidikan karakter.</p>
+      <!-- Section heading -->
+      <div class="text-center mb-14 reveal">
+        <p class="eyebrow mb-3"
+           data-id="Empat Pilar" data-en="Four Pillars">Empat Pilar</p>
+        <h2 class="font-['Montserrat'] text-4xl md:text-5xl font-bold"
+            data-id="Kekayaan Budaya Yogyakarta"
+            data-en="The Cultural Wealth of Yogyakarta">
+          Kekayaan Budaya Yogyakarta
+        </h2>
+      </div>
+
+      <!-- Culture Cards -->
+      <div class="grid md:grid-cols-3 gap-6 mb-6">
+
+        <div class="culture-card reveal" style="border-radius:4px">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1582600124902-3c5f1c7e2e2f?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-7">
+            <p class="eyebrow mb-2" data-id="Seni Pertunjukan" data-en="Performing Art">Seni Pertunjukan</p>
+            <h3 class="font-['Montserrat'] text-xl font-semibold mb-3"
+                data-id="Wayang Kulit" data-en="Shadow Puppetry">Wayang Kulit</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Warisan UNESCO yang sarat makna filosofis. Menceritakan epik Ramayana dan Mahabharata lewat bayangan kulit yang menari semalam suntuk."
+               data-en="A UNESCO heritage rich in philosophical meaning. It narrates the Ramayana and Mahabharata epics through dancing leather shadows that last all night.">
+              Warisan UNESCO yang sarat makna filosofis. Menceritakan epik Ramayana dan Mahabharata lewat bayangan kulit yang menari semalam suntuk.
+            </p>
           </div>
         </div>
 
-        <div class="culture-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1605723247668-7d3f8e9c6e0e?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-3">Batik Yogyakarta</h3>
-            <p class="text-white/70">Motif klasik keraton seperti Parang, Sido Mukti, dan Sido Luhur dengan filosofi mendalam.</p>
+        <div class="culture-card reveal" style="border-radius:4px; transition-delay:120ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1605723247668-7d3f8e9c6e0e?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-7">
+            <p class="eyebrow mb-2" data-id="Seni Tekstil" data-en="Textile Art">Seni Tekstil</p>
+            <h3 class="font-['Montserrat'] text-xl font-semibold mb-3"
+                data-id="Batik Yogyakarta" data-en="Yogyakarta Batik">Batik Yogyakarta</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Motif klasik keraton seperti Parang, Sido Mukti, dan Sido Luhur mengandung doa dan filosofi Jawa yang mendalam dalam setiap goresannya."
+               data-en="Classic palace motifs like Parang, Sido Mukti, and Sido Luhur carry deep Javanese prayers and philosophy in every stroke.">
+              Motif klasik keraton seperti Parang, Sido Mukti, dan Sido Luhur mengandung doa dan filosofi Jawa yang mendalam dalam setiap goresannya.
+            </p>
           </div>
         </div>
 
-        <div class="culture-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1547891654-e66ed7abb858?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-3">Gamelan & Tari Klasik</h3>
-            <p class="text-white/70">Tari Bedhaya, Srimpi, dan musik gamelan yang menjadi kebanggaan kebudayaan Jawa.</p>
+        <div class="culture-card reveal" style="border-radius:4px; transition-delay:240ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1547891654-e66ed7abb858?auto=format&fit=crop&w=800&q=80')"></div>
           </div>
+          <div class="p-7">
+            <p class="eyebrow mb-2" data-id="Seni Musik & Tari" data-en="Music & Dance">Seni Musik & Tari</p>
+            <h3 class="font-['Montserrat'] text-xl font-semibold mb-3"
+                data-id="Gamelan & Tari Klasik" data-en="Gamelan & Classical Dance">Gamelan & Tari Klasik</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Tari Bedhaya, Srimpi, dan alunan gamelan yang menggetarkan jiwa — kebanggaan seni Jawa yang telah mendunia."
+               data-en="The Bedhaya and Srimpi dances, along with soul-stirring gamelan music — a pride of Javanese art that has reached the world stage.">
+              Tari Bedhaya, Srimpi, dan alunan gamelan yang menggetarkan jiwa — kebanggaan seni Jawa yang telah mendunia.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 4th card — full width -->
+      <div class="culture-card reveal" style="border-radius:4px; display:grid; grid-template-columns: 1fr 1fr">
+        <div class="card-img" style="height:100%; min-height:16rem">
+          <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1565992441121-4367c2967103?auto=format&fit=crop&w=800&q=80')"></div>
+        </div>
+        <div class="p-9 flex flex-col justify-center">
+          <p class="eyebrow mb-3" data-id="Arsitektur" data-en="Architecture">Arsitektur</p>
+          <h3 class="font-['Montserrat'] text-3xl font-bold mb-4"
+              data-id="Candi & Arsitektur Jawa" data-en="Temples & Javanese Architecture">
+            Candi & Arsitektur Jawa
+          </h3>
+          <p class="text-white/55 text-sm leading-relaxed"
+             data-id="Dari Prambanan hingga Keraton, arsitektur Jawa berbicara lewat proporsi, orientasi kosmis, dan simbol yang terukir di setiap batu. Sebuah teks batu yang tak pernah berhenti dibaca."
+             data-en="From Prambanan to the Palace, Javanese architecture speaks through proportion, cosmic orientation, and symbols carved in every stone. A stone text that never stops being read.">
+            Dari Prambanan hingga Keraton, arsitektur Jawa berbicara lewat proporsi, orientasi kosmis, dan simbol yang terukir di setiap batu. Sebuah teks batu yang tak pernah berhenti dibaca.
+          </p>
         </div>
       </div>
 
       <!-- Upacara Adat -->
-      <div class="mt-20 glass rounded-3xl p-10 reveal">
-        <h3 class="text-2xl font-semibold mb-8 text-center">Upacara Adat Tahunan</h3>
+      <div class="mt-20 glass rounded-sm p-10 reveal">
+        <div class="text-center mb-10">
+          <p class="eyebrow mb-3" data-id="Kalender Budaya" data-en="Cultural Calendar">Kalender Budaya</p>
+          <h3 class="font-['Montserrat'] text-3xl font-bold"
+              data-id="Upacara Adat Tahunan" data-en="Annual Traditional Ceremonies">
+            Upacara Adat Tahunan
+          </h3>
+        </div>
         <div class="grid md:grid-cols-2 gap-8">
-          <div>
-            <h4 class="font-semibold text-xl mb-3 text-amber-400">Sekaten</h4>
-            <p class="text-white/70">Peringatan Maulid Nabi dengan gamelan sekaten dan pasar malam yang meriah.</p>
+          <div class="border-l-2 border-[var(--gold)] pl-6">
+            <h4 class="font-semibold text-lg mb-2" style="color:var(--gold-lt)"
+                data-id="Sekaten" data-en="Sekaten">Sekaten</h4>
+            <p class="text-white/60 text-sm leading-relaxed"
+               data-id="Peringatan Maulid Nabi dengan gamelan sekaten yang hanya dibunyikan setahun sekali, dan pasar malam yang meriah selama tujuh hari."
+               data-en="The Prophet's Birthday celebration featuring sekaten gamelan played only once a year, and a lively night fair lasting seven days.">
+              Peringatan Maulid Nabi dengan gamelan sekaten yang hanya dibunyikan setahun sekali, dan pasar malam yang meriah selama tujuh hari.
+            </p>
           </div>
-          <div>
-            <h4 class="font-semibold text-xl mb-3 text-amber-400">Garebeg Maulud, Syawal & Besar</h4>
-            <p class="text-white/70">Kirab pusaka keraton dan pembagian gunungan kepada masyarakat.</p>
+          <div class="border-l-2 border-[var(--gold)] pl-6">
+            <h4 class="font-semibold text-lg mb-2" style="color:var(--gold-lt)"
+                data-id="Garebeg Maulud, Syawal & Besar" data-en="Garebeg Maulud, Syawal & Besar">
+              Garebeg Maulud, Syawal & Besar
+            </h4>
+            <p class="text-white/60 text-sm leading-relaxed"
+               data-id="Kirab pusaka keraton dan pembagian gunungan — tumpeng raksasa dari hasil bumi — kepada masyarakat sebagai simbol berkah dari Sultan."
+               data-en="Palace heirloom procession and the distribution of gunungan — giant cone-shaped offerings of earth's produce — to the people as a symbol of the Sultan's blessing.">
+              Kirab pusaka keraton dan pembagian gunungan — tumpeng raksasa dari hasil bumi — kepada masyarakat sebagai simbol berkah dari Sultan.
+            </p>
           </div>
         </div>
       </div>
@@ -176,16 +354,41 @@
 
   <script src="js/main.js"></script>
   <script>
-    // Reveal Animation
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Hero bg ──
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('load', () => heroBg.classList.add('loaded'));
+
+    // ── Reveal ──
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting)
           setTimeout(() => entry.target.classList.add('visible'), i * 100);
-        }
       });
-    }, { threshold: 0.15 });
-
+    }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Language Toggle ──
+    let currentLang = localStorage.getItem('lang') || 'id';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('btnID').classList.toggle('active', lang === 'id');
+      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-id][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function setLang(lang) { applyLang(lang); }
+
+    applyLang(currentLang);
   </script>
 </body>
 </html>

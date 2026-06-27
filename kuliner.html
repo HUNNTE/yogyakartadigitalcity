@@ -4,188 +4,378 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kuliner Khas Yogyakarta - Gudeg, Bakpia, Kopi Joss, Ayam Kalasan dan berbagai cita rasa autentik yang melegenda.">
-  <title>Kuliner Khas Yogyakarta Nusantara Digital City</title>
+  <title>Kuliner - Yogyakarta Nusantara Digital City</title>
 
-    <!-- FAVICON -->
   <link rel="icon" type="image/png" href="assets/logojogja.png">
-  <link rel="apple-touch-icon" href="assets/logojogja.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8c97a;
+      --ink:     #08070a;
+      --muted:   rgba(255,255,255,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--ink); color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.5s, padding 0.5s;
+    }
+    .navbar.scrolled {
+      background: rgba(8,7,10,0.92);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-wordmark {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.12em; color: #fff; text-decoration: none;
+    }
+    .nav-wordmark span { color: var(--gold); }
+    .nav-link {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      position: relative; transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 1px; background: var(--gold); transition: width 0.35s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 2px; overflow: hidden;
+    }
+    .lang-toggle button {
+      padding: 0.35rem 0.7rem; background: transparent;
+      color: rgba(255,255,255,0.45); border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      transition: background 0.25s, color 0.25s;
+    }
+    .lang-toggle button.active { background: var(--gold); color: var(--ink); font-weight: 600; }
+    .lang-toggle .divider { width: 1px; height: 28px; background: rgba(201,168,76,0.3); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
     .hero-bg {
-      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
-                  url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+      transform: scale(1.06); transition: transform 8s ease-out;
+      filter: brightness(0.45) saturate(1.2);
     }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(8,7,10,0.2) 0%, rgba(8,7,10,0.55) 55%, rgba(8,7,10,1) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 1.5rem; max-width: 860px;
+    }
+    .eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .display {
+      font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+    }
+    .gold-rule { display: block; width: 60px; height: 1px; background: var(--gold); margin: 0 auto; }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .glass {
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
+    /* ── FOOD CARDS ── */
     .food-card {
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1),
+                  box-shadow 0.5s, border-color 0.4s;
     }
     .food-card:hover {
-      transform: translateY(-12px);
-      box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.25);
+      transform: translateY(-8px);
+      box-shadow: 0 28px 56px -14px rgba(201,168,76,0.2);
+      border-color: rgba(201,168,76,0.25);
+    }
+    .food-card .card-img {
+      height: 13rem; overflow: hidden; position: relative;
+    }
+    .food-card .card-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 0.7s cubic-bezier(0.25,0.1,0.25,1);
+      filter: saturate(1.15);
+    }
+    .food-card:hover .card-bg { transform: scale(1.06); }
+    .food-card .card-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,7,10,0.55) 0%, transparent 60%);
+    }
+
+    /* featured food card */
+    .food-card.featured { grid-column: span 2; }
+    .food-card.featured .card-img { height: 22rem; }
+
+    /* ── RESTO LIST ── */
+    .resto-item {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.25rem;
+      transition: border-color 0.3s;
+    }
+    .resto-item:hover { border-color: var(--gold-lt); }
+
+    /* ── GLASS ── */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(48px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; opacity: 1; transform: none; }
+      .hero-bg { transition: none; }
+    }
+    @media (max-width: 767px) {
+      .nav-links { display: none !important; }
+      .food-card.featured { grid-column: span 1; }
+      .food-card.featured .card-img { height: 13rem; }
     }
   </style>
 </head>
-<body class="bg-[#0a0704] text-white overflow-x-hidden">
+<body>
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <i class="fas fa-landmark text-3xl text-amber-400"></i>
-        <div>
-          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
-          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
-        </div>
-      </a>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-wordmark">YOGYA<span>KARTA</span></a>
 
-      <div class="hidden md:flex gap-8 text-sm font-medium">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="sejarah.html" class="nav-link">Sejarah</a>
-        <a href="budaya.html" class="nav-link">Budaya</a>
-        <a href="kuliner.html" class="nav-link text-amber-400">Kuliner</a>
-        <a href="destinasi.html" class="nav-link">Wisata</a>
-        <a href="teknologi.html" class="nav-link">Teknologi</a>
-        <a href="peta.html" class="nav-link">Peta</a>
-      </div>
+    <div class="nav-links hidden md:flex gap-10">
+      <a href="index.html"     class="nav-link"        data-id="Home"      data-en="Home">Home</a>
+      <a href="sejarah.html"   class="nav-link"        data-id="Sejarah"   data-en="History">Sejarah</a>
+      <a href="budaya.html"    class="nav-link"         data-id="Budaya"    data-en="Culture">Budaya</a>
+      <a href="kuliner.html"   class="nav-link active"  data-id="Kuliner"   data-en="Cuisine">Kuliner</a>
+      <a href="destinasi.html" class="nav-link"         data-id="Wisata"    data-en="Tourism">Wisata</a>
+      <a href="teknologi.html" class="nav-link"         data-id="Teknologi" data-en="Technology">Teknologi</a>
+      <a href="peta.html"      class="nav-link"         data-id="Peta"      data-en="Map">Peta</a>
+    </div>
 
-      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
-        EN
-      </button>
+    <div class="lang-toggle">
+      <button id="btnID" class="active" onclick="setLang('id')">ID</button>
+      <div class="divider"></div>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero-bg min-h-[90vh] flex items-center relative">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
-        Kuliner Khas<br>
-        <span class="text-amber-400">Yogyakarta</span>
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal mb-6"
+         data-id="Rasa · Warisan · Autentik"
+         data-en="Flavor · Heritage · Authentic">
+        Rasa · Warisan · Autentik
+      </p>
+      <span class="gold-rule reveal" style="transition-delay:100ms; margin-bottom:1.5rem; display:block"></span>
+      <h1 class="display reveal" style="transition-delay:200ms"
+          data-id="Kuliner<br><span style='color:var(--gold)'>Yogyakarta</span>"
+          data-en="Cuisine of<br><span style='color:var(--gold)'>Yogyakarta</span>">
+        Kuliner<br><span style="color:var(--gold)">Yogyakarta</span>
       </h1>
-      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+      <p class="reveal mt-8 text-white/65 text-lg leading-relaxed max-w-2xl mx-auto"
+         style="transition-delay:380ms; font-weight:300"
+         data-id="Rasa autentik yang melegenda, dari gudeg hangat hingga kopi joss yang ikonik."
+         data-en="Legendary authentic flavors, from warm gudeg to the iconic kopi joss.">
         Rasa autentik yang melegenda, dari gudeg hangat hingga kopi joss yang ikonik.
       </p>
     </div>
   </section>
 
   <!-- MAIN CONTENT -->
-  <section class="py-20 bg-[#0a0704]">
+  <section class="py-24 bg-[#08070a]">
     <div class="max-w-6xl mx-auto px-6">
-      
-      <h2 class="text-3xl font-serif font-semibold text-center mb-16 reveal">Hidangan Legendaris</h2>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <!-- Gudeg -->
-        <div class="food-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Gudeg</h3>
-            <p class="text-amber-400 text-sm mb-4">Hidangan Andalan Yogyakarta</p>
-            <p class="text-white/70">Nangka muda dimasak santan dengan rempah khas hingga empuk, disajikan dengan krecek, telur, dan ayam opor.</p>
+      <div class="text-center mb-16 reveal">
+        <p class="eyebrow mb-3" data-id="Cita Rasa Khas" data-en="Signature Flavors">Cita Rasa Khas</p>
+        <h2 class="font-['Montserrat'] text-4xl md:text-5xl font-bold"
+            data-id="Hidangan Legendaris" data-en="Legendary Dishes">
+          Hidangan Legendaris
+        </h2>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Gudeg — featured -->
+        <div class="food-card featured reveal" style="border-radius:4px">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1200&q=80')"></div>
+          </div>
+          <div class="p-7">
+            <p class="eyebrow mb-2"
+               data-id="Hidangan Utama · Ikon Kota"
+               data-en="Main Dish · City Icon">Hidangan Utama · Ikon Kota</p>
+            <h3 class="font-['Montserrat'] text-3xl font-bold mb-3"
+                data-id="Gudeg" data-en="Gudeg">Gudeg</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Nangka muda dimasak dalam santan dan rempah khas selama berjam-jam hingga empuk dan meresap, disajikan dengan krecek, telur pindang, dan ayam opor. Rasa manis yang khas menjadi ciri khas kuliner Yogyakarta."
+               data-en="Young jackfruit slow-cooked in coconut milk and spices for hours until tender and flavorful, served with krecek, braised eggs, and opor chicken. Its distinct sweetness is the hallmark of Yogyakarta cuisine.">
+              Nangka muda dimasak dalam santan dan rempah khas selama berjam-jam hingga empuk dan meresap, disajikan dengan krecek, telur pindang, dan ayam opor. Rasa manis yang khas menjadi ciri khas kuliner Yogyakarta.
+            </p>
           </div>
         </div>
 
         <!-- Bakpia -->
-        <div class="food-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1627308595229-5e8c4c0f0f0f?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Bakpia Pathok</h3>
-            <p class="text-amber-400 text-sm mb-4">Oleh-oleh Wajib</p>
-            <p class="text-white/70">Kue kering isi kacang hijau manis yang renyah di luar, legit di dalam. Ikon oleh-oleh Yogyakarta.</p>
+        <div class="food-card reveal" style="border-radius:4px; transition-delay:80ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="Oleh-oleh Wajib" data-en="Must-Buy Souvenir">Oleh-oleh Wajib</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Bakpia Pathok" data-en="Bakpia Pathok">Bakpia Pathok</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Kue kering isi kacang hijau manis yang renyah di luar dan legit di dalam. Ikon oleh-oleh Yogyakarta yang tak tergantikan."
+               data-en="Crispy pastry filled with sweet mung bean paste — crunchy outside, rich inside. The irreplaceable souvenir icon of Yogyakarta.">
+              Kue kering isi kacang hijau manis yang renyah di luar dan legit di dalam. Ikon oleh-oleh Yogyakarta yang tak tergantikan.
+            </p>
           </div>
         </div>
 
         <!-- Kopi Joss -->
-        <div class="food-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Kopi Joss</h3>
-            <p class="text-amber-400 text-sm mb-4">Minuman Ikonik</p>
-            <p class="text-white/70">Kopi hitam panas dengan arang menyala di tengahnya. Memberi sensasi smoky yang unik.</p>
+        <div class="food-card reveal" style="border-radius:4px; transition-delay:160ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="Minuman Ikonik" data-en="Iconic Drink">Minuman Ikonik</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Kopi Joss" data-en="Kopi Joss">Kopi Joss</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Kopi hitam panas dengan arang membara dicelupkan langsung ke dalamnya. Bunyi 'joss' dan asap yang mengepul jadi pengalaman tersendiri."
+               data-en="Hot black coffee with a glowing charcoal plunged directly into it. The sizzling 'joss' sound and rising smoke make for an unforgettable experience.">
+              Kopi hitam panas dengan arang membara dicelupkan langsung ke dalamnya. Bunyi 'joss' dan asap yang mengepul jadi pengalaman tersendiri.
+            </p>
           </div>
         </div>
 
         <!-- Ayam Kalasan -->
-        <div class="food-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1604500703482-8a8a0f8b0f0f?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Ayam Kalasan</h3>
-            <p class="text-amber-400 text-sm mb-4">Kuliner Keraton</p>
-            <p class="text-white/70">Ayam kampung dimasak dengan bumbu ketumbar dan gula merah, digoreng hingga renyah.</p>
+        <div class="food-card reveal" style="border-radius:4px; transition-delay:240ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="Kuliner Keraton" data-en="Palace Cuisine">Kuliner Keraton</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Ayam Kalasan" data-en="Ayam Kalasan">Ayam Kalasan</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Ayam kampung dimasak dengan bumbu ketumbar dan gula merah khas, digoreng hingga kulitnya renyah sempurna."
+               data-en="Free-range chicken cooked with coriander and palm sugar, then fried until the skin is perfectly crispy.">
+              Ayam kampung dimasak dengan bumbu ketumbar dan gula merah khas, digoreng hingga kulitnya renyah sempurna.
+            </p>
           </div>
         </div>
 
         <!-- Wedang Uwuh -->
-        <div class="food-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Wedang Uwuh</h3>
-            <p class="text-amber-400 text-sm mb-4">Minuman Herbal</p>
-            <p class="text-white/70">Ramuan jahe, kayu manis, cengkeh, dan berbagai rempah alami yang menghangatkan tubuh.</p>
+        <div class="food-card reveal" style="border-radius:4px; transition-delay:320ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="Minuman Herbal" data-en="Herbal Drink">Minuman Herbal</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Wedang Uwuh" data-en="Wedang Uwuh">Wedang Uwuh</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Ramuan jahe, kayu manis, cengkeh, dan rempah alami yang berpadu hangat — minuman penutup malam yang sempurna."
+               data-en="A blend of ginger, cinnamon, cloves, and natural spices that warm the body — the perfect nightcap drink.">
+              Ramuan jahe, kayu manis, cengkeh, dan rempah alami yang berpadu hangat — minuman penutup malam yang sempurna.
+            </p>
           </div>
         </div>
 
         <!-- Nasi Kucing -->
-        <div class="food-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Nasi Kucing & Oseng Mercon</h3>
-            <p class="text-amber-400 text-sm mb-4">Street Food Legendaris</p>
-            <p class="text-white/70">Porsi kecil nasi dengan lauk pedas yang cocok dinikmati di angkringan malam hari.</p>
+        <div class="food-card reveal" style="border-radius:4px; transition-delay:400ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="Street Food" data-en="Street Food">Street Food</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Nasi Kucing & Oseng Mercon" data-en="Nasi Kucing & Oseng Mercon">Nasi Kucing & Oseng Mercon</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Porsi mungil nasi dengan lauk pedas meledak yang paling nikmat dinikmati di angkringan pinggir jalan tengah malam."
+               data-en="A tiny portion of rice with explosively spicy sides — best enjoyed at a roadside angkringan stall in the dead of night.">
+              Porsi mungil nasi dengan lauk pedas meledak yang paling nikmat dinikmati di angkringan pinggir jalan tengah malam.
+            </p>
           </div>
         </div>
+
       </div>
 
       <!-- Rekomendasi Tempat -->
-      <div class="mt-20 glass rounded-3xl p-10 reveal">
-        <h3 class="text-2xl font-semibold text-center mb-8">Rekomendasi Tempat Kuliner</h3>
-        <div class="grid md:grid-cols-3 gap-6 text-center">
-          <div>
-            <p class="font-semibold text-amber-400">Gudeg Mbah Lindu</p>
-            <p class="text-white/60 text-sm">Gudeg legendaris sejak 1950an</p>
+      <div class="mt-20 glass rounded-sm p-10 reveal">
+        <div class="text-center mb-10">
+          <p class="eyebrow mb-3" data-id="Wajib Dikunjungi" data-en="Must Visit">Wajib Dikunjungi</p>
+          <h3 class="font-['Montserrat'] text-3xl font-bold"
+              data-id="Rekomendasi Tempat Kuliner" data-en="Recommended Culinary Spots">
+            Rekomendasi Tempat Kuliner
+          </h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="resto-item">
+            <p class="font-['Montserrat'] font-semibold mb-1" style="color:var(--gold-lt)"
+               data-id="Gudeg Mbah Lindu" data-en="Gudeg Mbah Lindu">Gudeg Mbah Lindu</p>
+            <p class="text-white/55 text-sm"
+               data-id="Gudeg legendaris sejak era 1950an. Buka dini hari, tutup saat habis."
+               data-en="Legendary gudeg since the 1950s. Opens at dawn, closes when sold out.">
+              Gudeg legendaris sejak era 1950an. Buka dini hari, tutup saat habis.
+            </p>
           </div>
-          <div>
-            <p class="font-semibold text-amber-400">Bakpia Pathok 25</p>
-            <p class="text-white/60 text-sm">Paling autentik & terkenal</p>
+          <div class="resto-item">
+            <p class="font-['Montserrat'] font-semibold mb-1" style="color:var(--gold-lt)"
+               data-id="Bakpia Pathok 25" data-en="Bakpia Pathok 25">Bakpia Pathok 25</p>
+            <p class="text-white/55 text-sm"
+               data-id="Yang paling autentik dan terkenal. Hadir sejak puluhan tahun yang lalu di Jalan Pathok."
+               data-en="The most authentic and renowned. Operating for decades on Jalan Pathok.">
+              Yang paling autentik dan terkenal. Hadir sejak puluhan tahun yang lalu di Jalan Pathok.
+            </p>
           </div>
-          <div>
-            <p class="font-semibold text-amber-400">Angkringan Lik Man</p>
-            <p class="text-white/60 text-sm">Nasi Kucing & Kopi Joss</p>
+          <div class="resto-item">
+            <p class="font-['Montserrat'] font-semibold mb-1" style="color:var(--gold-lt)"
+               data-id="Angkringan Lik Man" data-en="Angkringan Lik Man">Angkringan Lik Man</p>
+            <p class="text-white/55 text-sm"
+               data-id="Tempat lahirnya Kopi Joss. Suasana kaki lima yang ikonik di dekat Stasiun Tugu."
+               data-en="The birthplace of Kopi Joss. An iconic street-side vibe near Tugu Station.">
+              Tempat lahirnya Kopi Joss. Suasana kaki lima yang ikonik di dekat Stasiun Tugu.
+            </p>
           </div>
         </div>
       </div>
@@ -195,16 +385,40 @@
 
   <script src="js/main.js"></script>
   <script>
-    // Reveal Animation
+    // ── Navbar ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Hero bg ──
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('load', () => heroBg.classList.add('loaded'));
+
+    // ── Reveal ──
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting)
           setTimeout(() => entry.target.classList.add('visible'), i * 100);
-        }
       });
-    }, { threshold: 0.15 });
-
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Language Toggle ──
+    let currentLang = localStorage.getItem('lang') || 'id';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('btnID').classList.toggle('active', lang === 'id');
+      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-id][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function setLang(lang) { applyLang(lang); }
+    applyLang(currentLang);
   </script>
 </body>
 </html>

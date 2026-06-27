@@ -6,199 +6,434 @@
   <meta name="description" content="Yogyakarta • Harmoni Budaya Jawa dan Inovasi Digital">
   <title>Yogyakarta Nusantara Digital City</title>
 
-  <!-- FAVICON -->
   <link rel="icon" type="image/png" href="assets/logojogja.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    :root { --amber: #f59e0b; }
-    
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8c97a;
+      --ink:     #08070a;
+      --muted:   rgba(255,255,255,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: #050402;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--ink);
+      color: #fff;
+      overflow-x: hidden;
     }
 
-    .hero {
-      height: 100vh;
-      background: linear-gradient(rgba(5,4,2,0.75), rgba(5,4,2,0.85)),
-                  url('https://images.unsplash.com/photo-1589983091387-7a4a11234f22?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat fixed;
-      display: flex;
-      align-items: center;
+    /* ── TYPOGRAPHY ── */
+    .display {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+    }
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
-    .heading {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      line-height: 1.05;
-      letter-spacing: -0.04em;
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.5s, padding 0.5s;
     }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(80px);
-      transition: all 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    .navbar.scrolled {
+      background: rgba(8,7,10,0.92);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .nav-wordmark {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #fff; text-decoration: none;
     }
-
+    .nav-wordmark span { color: var(--gold); }
     .nav-link {
+      font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none; position: relative;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute;
+      left: 0; bottom: -4px; width: 0; height: 1px;
+      background: var(--gold); transition: width 0.35s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center; gap: 0;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 2px;
+      overflow: hidden;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+    }
+    .lang-toggle button {
+      padding: 0.35rem 0.7rem;
+      background: transparent;
+      color: rgba(255,255,255,0.45);
+      border: none; cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+    }
+    .lang-toggle button.active {
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .lang-toggle .divider {
+      width: 1px; height: 28px;
+      background: rgba(201,168,76,0.3);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100svh; min-height: 640px;
       position: relative;
-      transition: all 0.4s ease;
+      display: flex; align-items: center; justify-content: center;
     }
-    .nav-link:after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: -6px;
-      left: 0;
-      background: var(--amber);
-      transition: width 0.4s ease;
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1589983091387-7a4a11234f22?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+      transform: scale(1.06);
+      transition: transform 8s ease-out;
     }
-    .nav-link:hover:after { width: 100%; }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(8,7,10,0.35) 0%, rgba(8,7,10,0.60) 60%, rgba(8,7,10,0.95) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; max-width: 900px;
+    }
+
+    /* ── CTA BUTTON ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 1rem;
+      padding: 0.95rem 2.4rem;
+      border: 1px solid var(--gold); color: var(--gold);
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none; position: relative; overflow: hidden;
+      transition: color 0.4s;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform 0.45s cubic-bezier(0.77,0,0.18,1);
+    }
+    .btn-primary:hover { color: var(--ink); }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary span, .btn-arrow { position: relative; z-index: 1; }
+
+    /* ── SCROLL CUE ── */
+    .scroll-cue {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .scroll-cue span { font-size: 0.6rem; letter-spacing: 0.25em; color: var(--muted); }
+    .scroll-line {
+      width: 1px; height: 56px;
+      background: linear-gradient(var(--gold), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── STATS ── */
+    .stats-section {
+      padding: 6rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat-number {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(3rem, 6vw, 5rem); font-weight: 700;
+      color: var(--gold-lt); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-top: 0.5rem;
+    }
+
+    /* ── FEATURE CARDS ── */
+    .card-img {
+      height: 22rem; overflow: hidden; position: relative;
+    }
+    .card-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,7,10,0.7) 0%, transparent 55%);
+      transition: opacity 0.4s;
+    }
+    .feature-card:hover .card-img::after { opacity: 0.5; }
+    .card-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 0.8s cubic-bezier(0.25,0.1,0.25,1);
+    }
+    .feature-card:hover .card-bg { transform: scale(1.05); }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(48px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; opacity: 1; transform: none; }
+      .hero-bg { transition: none; }
+      .scroll-line { animation: none; }
+    }
+    @media (max-width: 767px) {
+      .nav-links { display: none !important; }
+    }
   </style>
 </head>
-<body class="bg-black text-white overflow-x-hidden">
+<body>
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <i class="fas fa-landmark text-3xl text-amber-400"></i>
-        <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
-      </a>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-wordmark">YOGYA<span>KARTA</span></a>
 
-      <div class="hidden md:flex gap-10 text-sm font-medium">
-        <a href="index.html" class="nav-link text-amber-400">HOME</a>
-        <a href="sejarah.html" class="nav-link">SEJARAH</a>
-        <a href="budaya.html" class="nav-link">BUDAYA</a>
-        <a href="kuliner.html" class="nav-link">KULINER</a>
-        <a href="destinasi.html" class="nav-link">WISATA</a>
-        <a href="teknologi.html" class="nav-link">TEKNOLOGI</a>
-        <a href="peta.html" class="nav-link">PETA</a>
-      </div>
+    <div class="nav-links hidden md:flex gap-10">
+      <a href="index.html"     class="nav-link active" data-id="Home"      data-en="Home">Home</a>
+      <a href="sejarah.html"   class="nav-link"        data-id="Sejarah"   data-en="History">Sejarah</a>
+      <a href="budaya.html"    class="nav-link"        data-id="Budaya"    data-en="Culture">Budaya</a>
+      <a href="kuliner.html"   class="nav-link"        data-id="Kuliner"   data-en="Cuisine">Kuliner</a>
+      <a href="destinasi.html" class="nav-link"        data-id="Wisata"    data-en="Tourism">Wisata</a>
+      <a href="teknologi.html" class="nav-link"        data-id="Teknologi" data-en="Technology">Teknologi</a>
+      <a href="peta.html"      class="nav-link"        data-id="Peta"      data-en="Map">Peta</a>
+    </div>
+
+    <!-- LANG TOGGLE -->
+    <div class="lang-toggle" id="langToggle">
+      <button id="btnID" class="active" onclick="setLang('id')">ID</button>
+      <div class="divider"></div>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
     </div>
   </nav>
 
-  <!-- HERO CINEMATIC -->
-  <section class="hero relative">
-    <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
-      <p class="uppercase tracking-[6px] text-amber-400 text-sm mb-6 reveal">NUSANTARA DIGITAL CITY</p>
-      
-      <h1 class="heading text-white leading-none mb-8 reveal" style="transition-delay: 200ms">
-        YOGYAKARTA
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow reveal mb-8"
+         data-id="Nusantara Digital City &nbsp;·&nbsp; Est. 1755"
+         data-en="Nusantara Digital City &nbsp;·&nbsp; Est. 1755">
+        Nusantara Digital City &nbsp;·&nbsp; Est. 1755
+      </p>
+      <span class="gold-rule reveal" style="transition-delay:100ms; margin-bottom:2rem; display:block"></span>
+
+      <h1 class="display reveal" style="transition-delay:200ms">
+        YOGYA<br>KARTA
       </h1>
-      
-      <p class="text-2xl md:text-3xl text-white/90 max-w-3xl mx-auto reveal" style="transition-delay: 400ms">
-        Di mana masa lalu masih bernyawa,<br>
-        dan masa depan sudah dimulai.
+
+      <p class="reveal mt-8 text-white/70 text-lg md:text-xl leading-relaxed max-w-xl mx-auto"
+         style="transition-delay:380ms; font-weight:300"
+         data-id="Di mana masa lalu masih bernyawa,<br>dan masa depan sudah dimulai."
+         data-en="Where the past still breathes,<br>and the future has already begun.">
+        Di mana masa lalu masih bernyawa,<br>dan masa depan sudah dimulai.
       </p>
 
-      <div class="mt-16 reveal" style="transition-delay: 600ms">
-        <a href="destinasi.html" 
-           class="inline-flex items-center gap-4 px-10 py-6 bg-white text-black font-semibold rounded-full text-lg hover:scale-105 transition-all group">
-          MULAI JELAJAHI
-          <span class="group-hover:translate-x-2 transition">→</span>
+      <div class="mt-12 reveal" style="transition-delay:520ms">
+        <a href="destinasi.html" class="btn-primary">
+          <span data-id="Mulai Jelajahi" data-en="Start Exploring">Mulai Jelajahi</span>
+          <span class="btn-arrow">→</span>
         </a>
       </div>
     </div>
 
-    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/60 text-sm tracking-widest flex flex-col items-center">
-      SCROLL TO DISCOVER
-      <i class="fas fa-chevron-down mt-3 text-xl animate-bounce"></i>
+    <div class="scroll-cue">
+      <span data-id="Scroll" data-en="Scroll">Scroll</span>
+      <div class="scroll-line"></div>
     </div>
   </section>
 
   <!-- STATISTICS -->
-  <section class="py-20 bg-black">
-    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+  <section class="stats-section">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
       <div class="reveal" id="stat1">
-        <h3 class="text-6xl font-serif font-bold text-amber-400">1755</h3>
-        <p class="mt-3 text-white/60">Tahun Pendirian</p>
+        <p class="stat-number">1755</p>
+        <p class="stat-label" data-id="Tahun Pendirian" data-en="Year Founded">Tahun Pendirian</p>
       </div>
-      <div class="reveal" id="stat2">
-        <h3 class="text-6xl font-serif font-bold text-amber-400">2</h3>
-        <p class="mt-3 text-white/60">Warisan UNESCO</p>
+      <div class="reveal" style="transition-delay:100ms" id="stat2">
+        <p class="stat-number">2</p>
+        <p class="stat-label" data-id="Warisan UNESCO" data-en="UNESCO Heritage">Warisan UNESCO</p>
       </div>
-      <div class="reveal" id="stat3">
-        <h3 class="text-6xl font-serif font-bold text-amber-400">65K+</h3>
-        <p class="mt-3 text-white/60">Talenta Digital</p>
+      <div class="reveal" style="transition-delay:200ms" id="stat3">
+        <p class="stat-number">65K+</p>
+        <p class="stat-label" data-id="Talenta Digital" data-en="Digital Talents">Talenta Digital</p>
       </div>
-      <div class="reveal" id="stat4">
-        <h3 class="text-6xl font-serif font-bold text-amber-400">8.2M</h3>
-        <p class="mt-3 text-white/60">Wisatawan / Tahun</p>
+      <div class="reveal" style="transition-delay:300ms" id="stat4">
+        <p class="stat-number">8.2M</p>
+        <p class="stat-label" data-id="Wisatawan / Tahun" data-en="Visitors / Year">Wisatawan / Tahun</p>
       </div>
     </div>
   </section>
 
   <!-- FEATURE -->
-  <section class="py-24 bg-black">
+  <section class="py-28 bg-[#08070a]">
     <div class="max-w-6xl mx-auto px-6">
-      <h2 class="text-5xl font-serif font-bold text-center mb-20 reveal">Esensi Kota Istimewa</h2>
-      
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="reveal group">
-          <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://images.unsplash.com/photo-1565992441121-4367c2967103')"></div>
-          <h3 class="text-2xl font-semibold">Budaya yang Hidup</h3>
+
+      <div class="text-center mb-20 reveal">
+        <p class="eyebrow mb-4" data-id="Kenali Lebih Dalam" data-en="Discover More">Kenali Lebih Dalam</p>
+        <h2 class="font-['Montserrat'] text-5xl md:text-6xl font-bold"
+            data-id="Esensi Kota Istimewa" data-en="The Soul of a Special City">
+          Esensi Kota Istimewa
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="feature-card reveal cursor-pointer group">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://4.bp.blogspot.com/-Q9b5QpOPu_8/WLf3N70VlEI/AAAAAAAAAN8/qUQj5j-pGIUMC7FlbN0xjWcj8NOzvOw8wCLcB/s1600/budaya-sekatenan.jpg')"></div>
+          </div>
+          <div class="pt-5 pb-2">
+            <p class="eyebrow mb-2" data-id="Tradisi" data-en="Tradition">Tradisi</p>
+            <h3 class="font-['Montserrat'] text-xl font-semibold group-hover:text-amber-300 transition-colors"
+                data-id="Budaya yang Hidup" data-en="Living Culture">Budaya yang Hidup</h3>
+            <p class="mt-2 text-sm text-white/50 leading-relaxed"
+               data-id="Gamelan, batik, dan wayang yang terus bernafas di setiap sudut kota."
+               data-en="Gamelan, batik, and wayang that continue to breathe in every corner of the city.">
+              Gamelan, batik, dan wayang yang terus bernafas di setiap sudut kota.
+            </p>
+          </div>
         </div>
-        <div class="reveal group" style="transition-delay: 150ms">
-          <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://images.unsplash.com/photo-1603133872878-684f208fb84b')"></div>
-          <h3 class="text-2xl font-semibold">Kuliner Legendaris</h3>
+
+        <div class="feature-card reveal cursor-pointer group" style="transition-delay:150ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://www.rumahmesin.com/wp-content/uploads/2019/08/shutterstock_1843362973.jpg')"></div>
+          </div>
+          <div class="pt-5 pb-2">
+            <p class="eyebrow mb-2" data-id="Rasa" data-en="Flavor">Rasa</p>
+            <h3 class="font-['Montserrat'] text-xl font-semibold group-hover:text-amber-300 transition-colors"
+                data-id="Kuliner Legendaris" data-en="Legendary Cuisine">Kuliner Legendaris</h3>
+            <p class="mt-2 text-sm text-white/50 leading-relaxed"
+               data-id="Gudeg, bakpia, dan angkringan warisan rasa yang tak lekang waktu."
+               data-en="Gudeg, bakpia, and angkringan a culinary heritage that never fades.">
+              Gudeg, bakpia, dan angkringan adalah warisan rasa yang tak lekang waktu.
+            </p>
+          </div>
         </div>
-        <div class="reveal group" style="transition-delay: 300ms">
-          <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa')"></div>
-          <h3 class="text-2xl font-semibold">Inovasi Digital</h3>
+
+        <div class="feature-card reveal cursor-pointer group" style="transition-delay:300ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://infopublik.id/assets/upload/headline//098vc20703.jpg')"></div>
+          </div>
+          <div class="pt-5 pb-2">
+            <p class="eyebrow mb-2" data-id="Masa Depan" data-en="The Future">Masa Depan</p>
+            <h3 class="font-['Montserrat'] text-xl font-semibold group-hover:text-amber-300 transition-colors"
+                data-id="Inovasi Digital" data-en="Digital Innovation">Inovasi Digital</h3>
+            <p class="mt-2 text-sm text-white/50 leading-relaxed"
+               data-id="Ekosistem startup dan tech talent yang tumbuh pesat di kota pelajar."
+               data-en="A thriving startup ecosystem and tech talent base in the city of students.">
+              Ekosistem startup dan tech talent yang tumbuh pesat di kota pelajar.
+            </p>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
 
   <script src="js/main.js"></script>
   <script>
-    // Reveal on Scroll
-    const observer = new IntersectionObserver((entries) => {
+    // ── Navbar scroll shrink ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Hero parallax ──
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('load', () => heroBg.classList.add('loaded'));
+    window.addEventListener('scroll', () => {
+      heroBg.style.transform = `scale(1) translateY(${window.scrollY * 0.25}px)`;
+    });
+
+    // ── Reveal on scroll ──
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 120);
-        }
+        if (entry.isIntersecting)
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Counter Animation
-    function countUp(el, target) {
+    // ── Counter animation ──
+    function countUp(el, target, suffix = '') {
+      const steps = 60, duration = 1800;
+      const inc = target / steps;
       let count = 0;
-      const duration = 2000;
-      const step = target / (duration / 16);
       const timer = setInterval(() => {
-        count += step;
-        if (count >= target) {
-          el.textContent = target.toLocaleString('id-ID') + (target > 1000 ? "+" : "");
-          clearInterval(timer);
-        } else {
-          el.textContent = Math.floor(count).toLocaleString('id-ID');
-        }
-      }, 16);
+        count = Math.min(count + inc, target);
+        el.textContent = (Number.isInteger(target)
+          ? Math.floor(count).toLocaleString('id-ID')
+          : count.toFixed(1)) + suffix;
+        if (count >= target) clearInterval(timer);
+      }, duration / steps);
     }
 
     const statObserver = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
-        countUp(document.getElementById('stat1').querySelector('h3'), 1755);
-        countUp(document.getElementById('stat2').querySelector('h3'), 2);
-        countUp(document.getElementById('stat3').querySelector('h3'), 65000);
-        countUp(document.getElementById('stat4').querySelector('h3'), 8200000);
+        countUp(document.querySelector('#stat1 .stat-number'), 1755);
+        countUp(document.querySelector('#stat2 .stat-number'), 2);
+        countUp(document.querySelector('#stat3 .stat-number'), 65, 'K+');
+        countUp(document.querySelector('#stat4 .stat-number'), 8.2, 'M');
         statObserver.disconnect();
       }
-    }, { threshold: 0.6 });
+    }, { threshold: 0.5 });
+    statObserver.observe(document.querySelector('.stats-section'));
 
-    statObserver.observe(document.querySelector('section.py-20'));
+    // ── Language Toggle ──
+    let currentLang = localStorage.getItem('lang') || 'id';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('btnID').classList.toggle('active', lang === 'id');
+      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-id][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function setLang(lang) { applyLang(lang); }
+
+    // Apply saved language on load
+    applyLang(currentLang);
   </script>
 </body>
 </html>

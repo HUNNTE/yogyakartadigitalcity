@@ -4,195 +4,436 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Inovasi dan Teknologi Yogyakarta - Talenta digital, startup ecosystem, dan universitas kelas dunia.">
-  <title>Teknologi & Inovasi Yogyakarta Nusantara Digital City</title>
+  <title>Teknologi - Yogyakarta Nusantara Digital City</title>
 
-    <!-- FAVICON -->
   <link rel="icon" type="image/png" href="assets/logojogja.png">
-  <link rel="apple-touch-icon" href="assets/logojogja.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8c97a;
+      --ink:     #08070a;
+      --muted:   rgba(255,255,255,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--ink); color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.5s, padding 0.5s;
+    }
+    .navbar.scrolled {
+      background: rgba(8,7,10,0.92);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-wordmark {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.12em; color: #fff; text-decoration: none;
+    }
+    .nav-wordmark span { color: var(--gold); }
+    .nav-link {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      position: relative; transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 1px; background: var(--gold); transition: width 0.35s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 2px; overflow: hidden;
+    }
+    .lang-toggle button {
+      padding: 0.35rem 0.7rem; background: transparent;
+      color: rgba(255,255,255,0.45); border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      transition: background 0.25s, color 0.25s;
+    }
+    .lang-toggle button.active { background: var(--gold); color: var(--ink); font-weight: 600; }
+    .lang-toggle .divider { width: 1px; height: 28px; background: rgba(201,168,76,0.3); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
     .hero-bg {
-      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
-                  url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+      transform: scale(1.06); transition: transform 8s ease-out;
+      filter: brightness(0.4) saturate(0.8);
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(8,7,10,0.2) 0%, rgba(8,7,10,0.6) 60%, rgba(8,7,10,1) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 1.5rem; max-width: 860px;
+    }
+    .eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .display {
+      font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+    }
+    .gold-rule { display: block; width: 60px; height: 1px; background: var(--gold); margin: 0 auto; }
+
+    /* ── STAT STRIP ── */
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-strip-item {
+      padding: 2.5rem 2rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-strip-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 3.5rem; font-weight: 700;
+      color: var(--gold-lt); line-height: 1;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    /* ── GLASS ── */
     .glass {
-      background: rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.04);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.08);
     }
 
+    /* ── TECH CARDS ── */
     .tech-card {
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1),
+                  box-shadow 0.5s, border-color 0.4s;
     }
     .tech-card:hover {
-      transform: translateY(-12px);
-      box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.25);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -12px rgba(201,168,76,0.18);
+      border-color: rgba(201,168,76,0.22);
+    }
+
+    /* ── PILLAR ICON ── */
+    .pillar-icon {
+      width: 3rem; height: 3rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 2px; margin-bottom: 1.25rem;
+      color: var(--gold); font-size: 1.1rem;
+    }
+
+    /* ── UNI LIST ── */
+    .uni-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .uni-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* ── TAG ── */
+    .tag {
+      padding: 0.3rem 0.85rem;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 2px;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(48px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; opacity: 1; transform: none; }
+      .hero-bg { transition: none; }
+    }
+    @media (max-width: 767px) {
+      .nav-links { display: none !important; }
+      .stat-strip { grid-template-columns: 1fr; }
+      .stat-strip-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .stat-strip-item:last-child { border-bottom: none; }
     }
   </style>
 </head>
-<body class="bg-[#0a0704] text-white overflow-x-hidden">
+<body>
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <i class="fas fa-landmark text-3xl text-amber-400"></i>
-        <div>
-          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
-          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
-        </div>
-      </a>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-wordmark">YOGYA<span>KARTA</span></a>
 
-      <div class="hidden md:flex gap-8 text-sm font-medium">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="sejarah.html" class="nav-link">Sejarah</a>
-        <a href="budaya.html" class="nav-link">Budaya</a>
-        <a href="kuliner.html" class="nav-link">Kuliner</a>
-        <a href="destinasi.html" class="nav-link">Wisata</a>
-        <a href="teknologi.html" class="nav-link text-amber-400">Teknologi</a>
-        <a href="peta.html" class="nav-link">Peta</a>
-      </div>
+    <div class="nav-links hidden md:flex gap-10">
+      <a href="index.html"     class="nav-link"        data-id="Home"      data-en="Home">Home</a>
+      <a href="sejarah.html"   class="nav-link"        data-id="Sejarah"   data-en="History">Sejarah</a>
+      <a href="budaya.html"    class="nav-link"         data-id="Budaya"    data-en="Culture">Budaya</a>
+      <a href="kuliner.html"   class="nav-link"         data-id="Kuliner"   data-en="Cuisine">Kuliner</a>
+      <a href="destinasi.html" class="nav-link"         data-id="Wisata"    data-en="Tourism">Wisata</a>
+      <a href="teknologi.html" class="nav-link active"  data-id="Teknologi" data-en="Technology">Teknologi</a>
+      <a href="peta.html"      class="nav-link"         data-id="Peta"      data-en="Map">Peta</a>
+    </div>
 
-      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
-        EN
-      </button>
+    <div class="lang-toggle">
+      <button id="btnID" class="active" onclick="setLang('id')">ID</button>
+      <div class="divider"></div>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero-bg min-h-[90vh] flex items-center relative">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
-        Teknologi & Inovasi<br>
-        <span class="text-amber-400">Yogyakarta</span>
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal mb-6"
+         data-id="Digital · Inovasi · Masa Depan"
+         data-en="Digital · Innovation · Future">
+        Digital · Inovasi · Masa Depan
+      </p>
+      <span class="gold-rule reveal" style="transition-delay:100ms; margin-bottom:1.5rem; display:block"></span>
+      <h1 class="display reveal" style="transition-delay:200ms"
+          data-id="Teknologi<br><span style='color:var(--gold)'>Yogyakarta</span>"
+          data-en="Technology of<br><span style='color:var(--gold)'>Yogyakarta</span>">
+        Teknologi<br><span style="color:var(--gold)">Yogyakarta</span>
       </h1>
-      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+      <p class="reveal mt-8 text-white/65 text-lg leading-relaxed max-w-2xl mx-auto"
+         style="transition-delay:380ms; font-weight:300"
+         data-id="Dari kota budaya menjadi pusat talenta digital dan inovasi di Nusantara."
+         data-en="From a city of culture to a hub of digital talent and innovation across the archipelago.">
         Dari kota budaya menjadi pusat talenta digital dan inovasi di Nusantara.
       </p>
     </div>
   </section>
 
+  <!-- STAT STRIP -->
+  <div class="stat-strip reveal">
+    <div class="stat-strip-item">
+      <p class="stat-num">65K+</p>
+      <p class="eyebrow mt-2" style="font-size:0.6rem"
+         data-id="Talenta Digital" data-en="Digital Talents">Talenta Digital</p>
+    </div>
+    <div class="stat-strip-item">
+      <p class="stat-num">100+</p>
+      <p class="eyebrow mt-2" style="font-size:0.6rem"
+         data-id="Perguruan Tinggi" data-en="Universities">Perguruan Tinggi</p>
+    </div>
+    <div class="stat-strip-item">
+      <p class="stat-num">500+</p>
+      <p class="eyebrow mt-2" style="font-size:0.6rem"
+         data-id="Startup Aktif" data-en="Active Startups">Startup Aktif</p>
+    </div>
+  </div>
+
   <!-- MAIN CONTENT -->
-  <section class="py-20 bg-[#0a0704]">
+  <section class="py-24 bg-[#08070a]">
     <div class="max-w-6xl mx-auto px-6">
-      
-      <!-- Highlight -->
-      <div class="glass rounded-3xl p-10 md:p-16 text-center mb-20 reveal">
-        <h2 class="text-3xl font-serif font-semibold mb-4">Yogyakarta: The Rising Tech Valley of Java</h2>
-        <p class="text-white/80 max-w-2xl mx-auto">
-          Menggabungkan kekuatan intelektual universitas ternama dengan semangat kewirausahaan anak muda.
+
+      <!-- Headline Banner -->
+      <div class="glass p-12 md:p-16 text-center mb-20 reveal" style="border-radius:4px">
+        <p class="eyebrow mb-4"
+           data-id="Visi Kota" data-en="City Vision">Visi Kota</p>
+        <h2 class="font-['Montserrat'] text-3xl md:text-4xl font-bold mb-5"
+            data-id="Yogyakarta: The Rising Tech Valley of Java"
+            data-en="Yogyakarta: The Rising Tech Valley of Java">
+          Yogyakarta: The Rising Tech Valley of Java
+        </h2>
+        <p class="text-white/60 max-w-2xl mx-auto leading-relaxed"
+           data-id="Menggabungkan kekuatan intelektual ratusan universitas dengan semangat kewirausahaan anak muda dan kekayaan budaya yang menjadi daya tarik dunia."
+           data-en="Combining the intellectual strength of hundreds of universities with the entrepreneurial spirit of young people and a rich cultural heritage that attracts the world.">
+          Menggabungkan kekuatan intelektual ratusan universitas dengan semangat kewirausahaan anak muda dan kekayaan budaya yang menjadi daya tarik dunia.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-8">
-        
+      <!-- Universitas + Startup -->
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+
         <!-- Universitas -->
-        <div class="tech-card glass rounded-3xl p-8 reveal">
-          <div class="flex items-center gap-4 mb-6">
-            <i class="fas fa-university text-4xl text-amber-400"></i>
-            <h3 class="text-2xl font-semibold">Universitas Terkemuka</h3>
+        <div class="tech-card p-8 reveal" style="border-radius:4px">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="pillar-icon" style="margin-bottom:0">
+              <i class="fas fa-university"></i>
+            </div>
+            <div>
+              <p class="eyebrow" style="font-size:0.6rem"
+                 data-id="Pendidikan" data-en="Education">Pendidikan</p>
+              <h3 class="text-xl font-semibold"
+                  data-id="Universitas Terkemuka" data-en="Leading Universities">Universitas Terkemuka</h3>
+            </div>
           </div>
-          <ul class="space-y-6 text-white/80">
-            <li class="flex justify-between items-center border-b border-white/10 pb-4">
-              <span>Universitas Gadjah Mada (UGM)</span>
-              <span class="text-amber-400 font-medium">Top University Indonesia</span>
-            </li>
-            <li class="flex justify-between items-center border-b border-white/10 pb-4">
-              <span>Universitas Islam Indonesia (UII)</span>
-              <span class="text-amber-400 font-medium">Pionir Teknologi</span>
-            </li>
-            <li class="flex justify-between items-center">
-              <span>Institut Seni Indonesia &amp; Amikom</span>
-              <span class="text-amber-400 font-medium">Kreatif & Digital</span>
-            </li>
-          </ul>
+          <div>
+            <div class="uni-row">
+              <span class="text-sm text-white/80"
+                    data-id="Universitas Gadjah Mada (UGM)" data-en="Universitas Gadjah Mada (UGM)">
+                Universitas Gadjah Mada (UGM)
+              </span>
+              <span class="tag" data-id="#1 Indonesia" data-en="#1 Indonesia">#1 Indonesia</span>
+            </div>
+            <div class="uni-row">
+              <span class="text-sm text-white/80"
+                    data-id="Universitas Islam Indonesia (UII)" data-en="Universitas Islam Indonesia (UII)">
+                Universitas Islam Indonesia (UII)
+              </span>
+              <span class="tag" data-id="Pionir Teknologi" data-en="Tech Pioneer">Pionir Teknologi</span>
+            </div>
+            <div class="uni-row">
+              <span class="text-sm text-white/80"
+                    data-id="Universitas Amikom Yogyakarta" data-en="Universitas Amikom Yogyakarta">
+                Universitas Amikom Yogyakarta
+              </span>
+              <span class="tag" data-id="Digital & Kreatif" data-en="Digital & Creative">Digital & Kreatif</span>
+            </div>
+            <div class="uni-row">
+              <span class="text-sm text-white/80"
+                    data-id="Institut Seni Indonesia (ISI)" data-en="Institut Seni Indonesia (ISI)">
+                Institut Seni Indonesia (ISI)
+              </span>
+              <span class="tag" data-id="Seni & Desain" data-en="Art & Design">Seni & Desain</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Startup Ecosystem -->
-        <div class="tech-card glass rounded-3xl p-8 reveal" style="transition-delay: 150ms">
-          <div class="flex items-center gap-4 mb-6">
-            <i class="fas fa-rocket text-4xl text-amber-400"></i>
-            <h3 class="text-2xl font-semibold">Ekosistem Startup</h3>
+        <!-- Startup -->
+        <div class="tech-card p-8 reveal" style="border-radius:4px; transition-delay:120ms">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="pillar-icon" style="margin-bottom:0">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <div>
+              <p class="eyebrow" style="font-size:0.6rem"
+                 data-id="Ekosistem" data-en="Ecosystem">Ekosistem</p>
+              <h3 class="text-xl font-semibold"
+                  data-id="Ekosistem Startup" data-en="Startup Ecosystem">Ekosistem Startup</h3>
+            </div>
           </div>
-          <p class="text-white/80 leading-relaxed mb-6">
-            Yogyakarta sedang berkembang pesat sebagai salah satu kota startup terbesar di Indonesia setelah Jakarta dan Bandung.
+          <p class="text-white/60 text-sm leading-relaxed mb-8"
+             data-id="Yogyakarta berkembang pesat sebagai salah satu kota startup terbesar di Indonesia, didukung oleh ribuan lulusan tech dan biaya hidup yang kompetitif."
+             data-en="Yogyakarta is rapidly growing as one of Indonesia's largest startup cities, supported by thousands of tech graduates and a competitive cost of living.">
+            Yogyakarta berkembang pesat sebagai salah satu kota startup terbesar di Indonesia, didukung oleh ribuan lulusan tech dan biaya hidup yang kompetitif.
           </p>
-          <div class="flex flex-wrap gap-3">
-            <span class="px-5 py-2 bg-white/10 rounded-full text-sm">#StartupYogya</span>
-            <span class="px-5 py-2 bg-white/10 rounded-full text-sm">#TechValley</span>
-            <span class="px-5 py-2 bg-white/10 rounded-full text-sm">#DigitalNusantara</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">#StartupYogya</span>
+            <span class="tag">#TechValley</span>
+            <span class="tag">#DigitalNusantara</span>
+            <span class="tag">#EdTech</span>
+            <span class="tag">#CreativeTech</span>
           </div>
         </div>
       </div>
 
-      <!-- Innovation Pillars -->
-      <h2 class="text-3xl font-serif font-semibold text-center mt-24 mb-12 reveal">Pilar Inovasi</h2>
-      
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="tech-card glass rounded-3xl p-8 text-center reveal">
-          <div class="text-5xl mb-6">🎓</div>
-          <h3 class="text-xl font-semibold mb-3">Digital Talent</h3>
-          <p class="text-white/70">Ribuan lulusan IT berkualitas setiap tahun dari universitas ternama.</p>
-        </div>
-        
-        <div class="tech-card glass rounded-3xl p-8 text-center reveal" style="transition-delay: 100ms">
-          <div class="text-5xl mb-6">🏢</div>
-          <h3 class="text-xl font-semibold mb-3">Innovation Hub</h3>
-          <p class="text-white/70">Technopark, co-working space, dan inkubator startup di Sleman & Bantul.</p>
-        </div>
-        
-        <div class="tech-card glass rounded-3xl p-8 text-center reveal" style="transition-delay: 200ms">
-          <div class="text-5xl mb-6">🌐</div>
-          <h3 class="text-xl font-semibold mb-3">Smart City</h3>
-          <p class="text-white/70">Penerapan teknologi untuk pelayanan publik, pariwisata, dan transportasi pintar.</p>
-        </div>
+      <!-- Pilar Inovasi -->
+      <div class="text-center mt-20 mb-12 reveal">
+        <p class="eyebrow mb-3" data-id="Fondasi Pertumbuhan" data-en="Growth Foundations">Fondasi Pertumbuhan</p>
+        <h2 class="font-['Montserrat'] text-4xl md:text-5xl font-bold"
+            data-id="Pilar Inovasi" data-en="Innovation Pillars">
+          Pilar Inovasi
+        </h2>
       </div>
 
+      <div class="grid md:grid-cols-3 gap-5">
+
+        <div class="tech-card p-8 reveal" style="border-radius:4px">
+          <div class="pillar-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3 class="text-lg font-semibold mb-3"
+              data-id="Digital Talent" data-en="Digital Talent">Digital Talent</h3>
+          <p class="text-white/55 text-sm leading-relaxed"
+             data-id="Ribuan lulusan IT berkualitas setiap tahun dari universitas ternama yang siap masuk industri global."
+             data-en="Thousands of quality IT graduates every year from top universities, ready to enter the global industry.">
+            Ribuan lulusan IT berkualitas setiap tahun dari universitas ternama yang siap masuk industri global.
+          </p>
+        </div>
+
+        <div class="tech-card p-8 reveal" style="border-radius:4px; transition-delay:120ms">
+          <div class="pillar-icon"><i class="fas fa-building"></i></div>
+          <h3 class="text-lg font-semibold mb-3"
+              data-id="Innovation Hub" data-en="Innovation Hub">Innovation Hub</h3>
+          <p class="text-white/55 text-sm leading-relaxed"
+             data-id="Technopark UGM, co-working space, dan inkubator startup di Sleman & Bantul mendukung pertumbuhan bisnis baru."
+             data-en="UGM Technopark, co-working spaces, and startup incubators across Sleman & Bantul support the growth of new businesses.">
+            Technopark UGM, co-working space, dan inkubator startup di Sleman & Bantul mendukung pertumbuhan bisnis baru.
+          </p>
+        </div>
+
+        <div class="tech-card p-8 reveal" style="border-radius:4px; transition-delay:240ms">
+          <div class="pillar-icon"><i class="fas fa-globe"></i></div>
+          <h3 class="text-lg font-semibold mb-3"
+              data-id="Smart City" data-en="Smart City">Smart City</h3>
+          <p class="text-white/55 text-sm leading-relaxed"
+             data-id="Penerapan teknologi untuk pelayanan publik, pariwisata digital, dan transportasi pintar yang terus berkembang."
+             data-en="Technology implementation for public services, digital tourism, and smart transportation that continues to evolve.">
+            Penerapan teknologi untuk pelayanan publik, pariwisata digital, dan transportasi pintar yang terus berkembang.
+          </p>
+        </div>
+
+      </div>
     </div>
   </section>
 
   <script src="js/main.js"></script>
   <script>
-    // Reveal Animation
+    // ── Navbar ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Hero bg ──
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('load', () => heroBg.classList.add('loaded'));
+
+    // ── Reveal ──
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting)
           setTimeout(() => entry.target.classList.add('visible'), i * 100);
-        }
       });
-    }, { threshold: 0.15 });
-
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Language Toggle ──
+    let currentLang = localStorage.getItem('lang') || 'id';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('btnID').classList.toggle('active', lang === 'id');
+      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-id][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function setLang(lang) { applyLang(lang); }
+    applyLang(currentLang);
   </script>
 </body>
 </html>

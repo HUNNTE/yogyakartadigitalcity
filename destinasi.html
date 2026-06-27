@@ -4,188 +4,409 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Destinasi Wisata Yogyakarta - Malioboro, Keraton, Prambanan, Borobudur, Merapi, dan keindahan alam lainnya.">
-  <title>Destinasi Wisata Yogyakarta Nusantara Digital City</title>
+  <title>Wisata - Yogyakarta Nusantara Digital City</title>
 
-    <!-- FAVICON -->
   <link rel="icon" type="image/png" href="assets/logojogja.png">
-  <link rel="apple-touch-icon" href="assets/logojogja.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8c97a;
+      --ink:     #08070a;
+      --muted:   rgba(255,255,255,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--ink); color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.5s, padding 0.5s;
+    }
+    .navbar.scrolled {
+      background: rgba(8,7,10,0.92);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-wordmark {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.12em; color: #fff; text-decoration: none;
+    }
+    .nav-wordmark span { color: var(--gold); }
+    .nav-link {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      position: relative; transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 1px; background: var(--gold); transition: width 0.35s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 2px; overflow: hidden;
+    }
+    .lang-toggle button {
+      padding: 0.35rem 0.7rem; background: transparent;
+      color: rgba(255,255,255,0.45); border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      transition: background 0.25s, color 0.25s;
+    }
+    .lang-toggle button.active { background: var(--gold); color: var(--ink); font-weight: 600; }
+    .lang-toggle .divider { width: 1px; height: 28px; background: rgba(201,168,76,0.3); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
     .hero-bg {
-      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
-                  url('https://images.unsplash.com/photo-1589983091387-7a4a11234f22?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1589983091387-7a4a11234f22?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+      transform: scale(1.06); transition: transform 8s ease-out;
+      filter: brightness(0.5);
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(8,7,10,0.2) 0%, rgba(8,7,10,0.6) 60%, rgba(8,7,10,1) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 1.5rem; max-width: 860px;
+    }
+    .eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .display {
+      font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+    }
+    .gold-rule { display: block; width: 60px; height: 1px; background: var(--gold); margin: 0 auto; }
+
+    /* ── FILTER TABS ── */
+    .filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+    .filter-tab {
+      padding: 0.4rem 1.1rem;
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.5);
+      background: transparent; cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.25s;
+      font-family: 'Montserrat', system-ui, sans-serif;
+    }
+    .filter-tab:hover { border-color: var(--gold); color: var(--gold-lt); }
+    .filter-tab.active {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--ink); font-weight: 600;
     }
 
+    /* ── DESTINATION CARDS ── */
+    .dest-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1),
+                  box-shadow 0.5s, border-color 0.4s;
+    }
+    .dest-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 56px -14px rgba(201,168,76,0.2);
+      border-color: rgba(201,168,76,0.25);
+    }
+    .dest-card .card-img {
+      height: 14rem; overflow: hidden; position: relative;
+    }
+    .dest-card .card-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 0.7s cubic-bezier(0.25,0.1,0.25,1);
+    }
+    .dest-card .card-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,7,10,0.6) 0%, transparent 60%);
+    }
+    .dest-card:hover .card-bg { transform: scale(1.06); }
+
+    /* featured card */
+    .dest-card.featured { grid-column: span 2; }
+    .dest-card.featured .card-img { height: 22rem; }
+
+    /* hidden by filter */
+    .dest-card.hidden-card {
+      display: none;
+    }
+
+    /* ── REVEAL ── */
     .reveal {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+      opacity: 0; transform: translateY(48px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .glass {
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.1);
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; opacity: 1; transform: none; }
+      .hero-bg { transition: none; }
     }
-
-    .destination-card {
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .destination-card:hover {
-      transform: translateY(-15px);
-      box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.25);
+    @media (max-width: 767px) {
+      .nav-links { display: none !important; }
+      .dest-card.featured { grid-column: span 1; }
+      .dest-card.featured .card-img { height: 14rem; }
     }
   </style>
 </head>
-<body class="bg-[#0a0704] text-white overflow-x-hidden">
+<body>
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <i class="fas fa-landmark text-3xl text-amber-400"></i>
-        <div>
-          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
-          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
-        </div>
-      </a>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-wordmark">YOGYA<span>KARTA</span></a>
 
-      <div class="hidden md:flex gap-8 text-sm font-medium">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="sejarah.html" class="nav-link">Sejarah</a>
-        <a href="budaya.html" class="nav-link">Budaya</a>
-        <a href="kuliner.html" class="nav-link">Kuliner</a>
-        <a href="destinasi.html" class="nav-link text-amber-400">Wisata</a>
-        <a href="teknologi.html" class="nav-link">Teknologi</a>
-        <a href="peta.html" class="nav-link">Peta</a>
-      </div>
+    <div class="nav-links hidden md:flex gap-10">
+      <a href="index.html"     class="nav-link"        data-id="Home"      data-en="Home">Home</a>
+      <a href="sejarah.html"   class="nav-link"        data-id="Sejarah"   data-en="History">Sejarah</a>
+      <a href="budaya.html"    class="nav-link"         data-id="Budaya"    data-en="Culture">Budaya</a>
+      <a href="kuliner.html"   class="nav-link"         data-id="Kuliner"   data-en="Cuisine">Kuliner</a>
+      <a href="destinasi.html" class="nav-link active"  data-id="Wisata"    data-en="Tourism">Wisata</a>
+      <a href="teknologi.html" class="nav-link"         data-id="Teknologi" data-en="Technology">Teknologi</a>
+      <a href="peta.html"      class="nav-link"         data-id="Peta"      data-en="Map">Peta</a>
+    </div>
 
-      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
-        EN
-      </button>
+    <div class="lang-toggle">
+      <button id="btnID" class="active" onclick="setLang('id')">ID</button>
+      <div class="divider"></div>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero-bg min-h-[90vh] flex items-center relative">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
-        Destinasi Wisata<br>
-        <span class="text-amber-400">Yogyakarta</span>
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal mb-6"
+         data-id="Jelajahi · Rasakan · Kenang"
+         data-en="Explore · Experience · Remember">
+        Jelajahi · Rasakan · Kenang
+      </p>
+      <span class="gold-rule reveal" style="transition-delay:100ms; margin-bottom:1.5rem; display:block"></span>
+      <h1 class="display reveal" style="transition-delay:200ms"
+          data-id="Destinasi<br><span style='color:var(--gold)'>Wisata</span>"
+          data-en="Tourist<br><span style='color:var(--gold)'>Destinations</span>">
+        Destinasi<br><span style="color:var(--gold)">Wisata</span>
       </h1>
-      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+      <p class="reveal mt-8 text-white/65 text-lg leading-relaxed max-w-2xl mx-auto"
+         style="transition-delay:380ms; font-weight:300"
+         data-id="Dari pusat kota yang hidup hingga keajaiban alam dan warisan dunia."
+         data-en="From a vibrant city center to natural wonders and world heritage sites.">
         Dari pusat kota yang hidup hingga keajaiban alam dan warisan dunia.
       </p>
     </div>
   </section>
 
-  <!-- MAIN CONTENT -->
-  <section class="py-20 bg-[#0a0704]">
-    <div class="max-w-7xl mx-auto px-6">
-      
-      <h2 class="text-3xl font-serif font-semibold text-center mb-16 reveal">Destinasi Unggulan</h2>
+  <!-- DESTINATIONS -->
+  <section class="py-24 bg-[#08070a]">
+    <div class="max-w-6xl mx-auto px-6">
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <!-- Malioboro -->
-        <div class="destination-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Malioboro</h3>
-            <p class="text-amber-400 text-sm mb-4">Jantung Kota Yogyakarta</p>
-            <p class="text-white/70">Jalan legendaris penuh oleh-oleh, street food, seni, dan kehidupan malam yang vibrant.</p>
+      <!-- Filter -->
+      <div class="text-center mb-16 reveal">
+        <p class="eyebrow mb-4" data-id="Kategori" data-en="Category">Kategori</p>
+        <h2 class="font-['Montserrat'] text-4xl md:text-5xl font-bold mb-8"
+            data-id="Destinasi Unggulan" data-en="Top Destinations">
+          Destinasi Unggulan
+        </h2>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all"
+                  data-id="Semua" data-en="All">Semua</button>
+          <button class="filter-tab" data-filter="budaya"
+                  data-id="Budaya" data-en="Culture">Budaya</button>
+          <button class="filter-tab" data-filter="alam"
+                  data-id="Alam" data-en="Nature">Alam</button>
+          <button class="filter-tab" data-filter="heritage"
+                  data-id="Warisan Dunia" data-en="World Heritage">Warisan Dunia</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="destGrid">
+
+        <!-- Malioboro — featured -->
+        <div class="dest-card featured reveal" data-category="budaya" style="border-radius:4px">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80')"></div>
+          </div>
+          <div class="p-7">
+            <p class="eyebrow mb-2" data-id="Ikonik · Kota" data-en="Iconic · City">Ikonik · Kota</p>
+            <h3 class="font-['Montserrat'] text-3xl font-bold mb-2"
+                data-id="Malioboro" data-en="Malioboro">Malioboro</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Jalan legendaris penuh oleh-oleh, street food, seni jalanan, dan kehidupan malam yang tak pernah tidur. Jiwa sejati Yogyakarta."
+               data-en="A legendary street full of souvenirs, street food, street art, and nightlife that never sleeps. The true soul of Yogyakarta.">
+              Jalan legendaris penuh oleh-oleh, street food, seni jalanan, dan kehidupan malam yang tak pernah tidur. Jiwa sejati Yogyakarta.
+            </p>
           </div>
         </div>
 
         <!-- Keraton -->
-        <div class="destination-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1583417319070-4a13d8e9c4f4?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Keraton Yogyakarta</h3>
-            <p class="text-amber-400 text-sm mb-4">Istana Kerajaan</p>
-            <p class="text-white/70">Pusat kebudayaan Jawa yang masih aktif dengan arsitektur klasik dan upacara adat.</p>
+        <div class="dest-card reveal" data-category="budaya" style="border-radius:4px; transition-delay:80ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1583417319070-4a13d8e9c4f4?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="Budaya · Sejarah" data-en="Culture · History">Budaya · Sejarah</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Keraton Yogyakarta" data-en="Yogyakarta Palace">Keraton Yogyakarta</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Istana kerajaan yang masih aktif dengan arsitektur klasik dan upacara adat yang hidup."
+               data-en="An active royal palace with classic architecture and living traditional ceremonies.">
+              Istana kerajaan yang masih aktif dengan arsitektur klasik dan upacara adat yang hidup.
+            </p>
           </div>
         </div>
 
         <!-- Prambanan -->
-        <div class="destination-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1580130684518-4c6c2c2b2e2e?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Candi Prambanan</h3>
-            <p class="text-amber-400 text-sm mb-4">Warisan UNESCO</p>
-            <p class="text-white/70">Candi Hindu terbesar di Indonesia dengan relief cerita Ramayana yang megah.</p>
+        <div class="dest-card reveal" data-category="heritage" style="border-radius:4px; transition-delay:160ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1565992441121-4367c2967103?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="UNESCO · Hindu" data-en="UNESCO · Hindu">UNESCO · Hindu</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Candi Prambanan" data-en="Prambanan Temple">Candi Prambanan</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Candi Hindu terbesar di Indonesia dengan relief cerita Ramayana yang megah dan menakjubkan."
+               data-en="The largest Hindu temple in Indonesia with magnificent Ramayana relief carvings.">
+              Candi Hindu terbesar di Indonesia dengan relief cerita Ramayana yang megah dan menakjubkan.
+            </p>
           </div>
         </div>
 
         <!-- Borobudur -->
-        <div class="destination-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1580130684518-4c6c2c2b2e2e?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Candi Borobudur</h3>
-            <p class="text-amber-400 text-sm mb-4">Keajaiban Dunia</p>
-            <p class="text-white/70">Candi Buddha terbesar di dunia, hanya sekitar 1 jam dari Yogyakarta.</p>
+        <div class="dest-card reveal" data-category="heritage" style="border-radius:4px; transition-delay:240ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1508193638397-1c4234db14d8?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="UNESCO · Buddha" data-en="UNESCO · Buddhist">UNESCO · Buddha</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Candi Borobudur" data-en="Borobudur Temple">Candi Borobudur</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Candi Buddha terbesar di dunia, hanya ~1 jam dari Yogyakarta. Keajaiban dunia yang tak tertandingi."
+               data-en="The largest Buddhist temple in the world, just ~1 hour from Yogyakarta. An unmatched wonder of the world.">
+              Candi Buddha terbesar di dunia, hanya ~1 jam dari Yogyakarta. Keajaiban dunia yang tak tertandingi.
+            </p>
           </div>
         </div>
 
         <!-- Merapi -->
-        <div class="destination-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Gunung Merapi</h3>
-            <p class="text-amber-400 text-sm mb-4">Petualangan Alam</p>
-            <p class="text-white/70">Lava tour, jeep adventure, dan keindahan alam yang dramatis.</p>
+        <div class="dest-card reveal" data-category="alam" style="border-radius:4px; transition-delay:320ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="Alam · Petualangan" data-en="Nature · Adventure">Alam · Petualangan</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Gunung Merapi" data-en="Mount Merapi">Gunung Merapi</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Lava tour, jeep adventure, dan panorama alam yang dramatis dari salah satu gunung berapi paling aktif di dunia."
+               data-en="Lava tours, jeep adventures, and dramatic natural scenery from one of the world's most active volcanoes.">
+              Lava tour, jeep adventure, dan panorama alam yang dramatis dari salah satu gunung berapi paling aktif di dunia.
+            </p>
           </div>
         </div>
 
         <!-- Parangtritis -->
-        <div class="destination-card glass rounded-3xl overflow-hidden">
-          <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80')"></div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold mb-2">Pantai Parangtritis</h3>
-            <p class="text-amber-400 text-sm mb-4">Pantai Selatan</p>
-            <p class="text-white/70">Pantai ikonik dengan panorama sunset indah dan legenda Ratu Kidul.</p>
+        <div class="dest-card reveal" data-category="alam" style="border-radius:4px; transition-delay:400ms">
+          <div class="card-img">
+            <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80')"></div>
+          </div>
+          <div class="p-6">
+            <p class="eyebrow mb-2" data-id="Pantai · Legenda" data-en="Beach · Legend">Pantai · Legenda</p>
+            <h3 class="font-['Montserrat'] text-lg font-semibold mb-2"
+                data-id="Pantai Parangtritis" data-en="Parangtritis Beach">Pantai Parangtritis</h3>
+            <p class="text-white/55 text-sm leading-relaxed"
+               data-id="Pantai ikonik dengan panorama sunset spektakuler dan legenda Ratu Kidul yang mengakar kuat dalam budaya Jawa."
+               data-en="An iconic beach with spectacular sunset views and the deeply rooted legend of the Queen of the South Sea.">
+              Pantai ikonik dengan panorama sunset spektakuler dan legenda Ratu Kidul yang mengakar kuat dalam budaya Jawa.
+            </p>
           </div>
         </div>
-      </div>
 
+      </div>
     </div>
   </section>
 
   <script src="js/main.js"></script>
   <script>
-    // Reveal Animation
+    // ── Navbar ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Hero bg ──
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('load', () => heroBg.classList.add('loaded'));
+
+    // ── Reveal ──
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting)
           setTimeout(() => entry.target.classList.add('visible'), i * 100);
-        }
       });
-    }, { threshold: 0.15 });
-
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Filter tabs ──
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('.dest-card').forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden-card', !match);
+        });
+      });
+    });
+
+    // ── Language Toggle ──
+    let currentLang = localStorage.getItem('lang') || 'id';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('btnID').classList.toggle('active', lang === 'id');
+      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-id][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function setLang(lang) { applyLang(lang); }
+    applyLang(currentLang);
   </script>
 </body>
 </html>

@@ -4,168 +4,352 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sejarah Yogyakarta - Dari Perjanjian Giyanti hingga menjadi Daerah Istimewa yang penuh makna.">
-  <title>Sejarah Yogyakarta Nusantara Digital City</title>
+  <title>Sejarah - Yogyakarta Nusantara Digital City</title>
 
-    <!-- FAVICON -->
   <link rel="icon" type="image/png" href="assets/logojogja.png">
-  <link rel="apple-touch-icon" href="assets/logojogja.png">
-  
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
+    :root {
+      --gold:  #c9a84c;
+      --gold-lt: #e8c97a;
+      --ink:   #08070a;
+      --muted: rgba(255,255,255,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--ink);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.5s, padding 0.5s;
+    }
+    .navbar.scrolled {
+      background: rgba(8,7,10,0.92);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-wordmark {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #fff; text-decoration: none;
+    }
+    .nav-wordmark span { color: var(--gold); }
+    .nav-link {
+      font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none; position: relative;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute;
+      left: 0; bottom: -4px; width: 0; height: 1px;
+      background: var(--gold); transition: width 0.35s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 2px; overflow: hidden;
+    }
+    .lang-toggle button {
+      padding: 0.35rem 0.7rem;
+      background: transparent;
+      color: rgba(255,255,255,0.45);
+      border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      transition: background 0.25s, color 0.25s;
+    }
+    .lang-toggle button.active { background: var(--gold); color: var(--ink); font-weight: 600; }
+    .lang-toggle .divider { width: 1px; height: 28px; background: rgba(201,168,76,0.3); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
     .hero-bg {
-      background: linear-gradient(rgba(10,7,4,0.75), rgba(10,7,4,0.85)), 
-                  url('https://asset.tribunnews.com/p3yuBsudUVaHFslHiSKwJoLyHBM=/1200x675/filters:upscale():quality(30):format(webp):focal(0.5x0.5:0.5x0.5)/jogja/foto/bank/originals/pedagang-di-jalan-malioboro-di-tahun-1934.jpg') center/cover fixed;
+      position: absolute; inset: 0;
+      background: url('https://asset.tribunnews.com/p3yuBsudUVaHFslHiSKwJoLyHBM=/1200x675/filters:upscale():quality(30):format(webp):focal(0.5x0.5:0.5x0.5)/jogja/foto/bank/originals/pedagang-di-jalan-malioboro-di-tahun-1934.jpg') center/cover no-repeat;
+      transform: scale(1.06);
+      transition: transform 8s ease-out;
+      filter: sepia(30%) brightness(0.55);
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(8,7,10,0.3) 0%, rgba(8,7,10,0.65) 60%, rgba(8,7,10,1) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 1.5rem; max-width: 860px;
+    }
+    .eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .display {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+    }
+    .gold-rule {
+      display: block; width: 60px; height: 1px;
+      background: var(--gold); margin: 0 auto;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    /* ── TIMELINE ── */
+    .timeline-line {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: rgba(201,168,76,0.2);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .glass {
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
     .timeline-dot {
-      width: 18px;
-      height: 18px;
-      background: #f59e0b;
-      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.2);
+      position: absolute; left: -6px; top: 6px;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(201,168,76,0.15);
+    }
+    .timeline-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--gold-lt); line-height: 1;
+    }
+
+    /* ── GLASS CARD ── */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(48px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; opacity: 1; transform: none; }
+      .hero-bg { transition: none; }
+    }
+    @media (max-width: 767px) {
+      .nav-links { display: none !important; }
     }
   </style>
 </head>
-<body class="bg-[#0a0704] text-white overflow-x-hidden">
+<body>
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <i class="fas fa-landmark text-3xl text-amber-400"></i>
-        <div>
-          <span class="text-2xl font-serif font-bold tracking-tighter">YOGYAKARTA</span>
-          <p class="text-[10px] text-white/50 -mt-1">NUSANTARA DIGITAL CITY</p>
-        </div>
-      </a>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-wordmark">YOGYA<span>KARTA</span></a>
 
-      <div class="hidden md:flex gap-8 text-sm font-medium">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="sejarah.html" class="nav-link text-amber-400">Sejarah</a>
-        <a href="budaya.html" class="nav-link">Budaya</a>
-        <a href="kuliner.html" class="nav-link">Kuliner</a>
-        <a href="destinasi.html" class="nav-link">Wisata</a>
-        <a href="teknologi.html" class="nav-link">Teknologi</a>
-        <a href="peta.html" class="nav-link">Peta</a>
-      </div>
+    <div class="nav-links hidden md:flex gap-10">
+      <a href="index.html"     class="nav-link"        data-id="Home"      data-en="Home">Home</a>
+      <a href="sejarah.html"   class="nav-link active"  data-id="Sejarah"   data-en="History">Sejarah</a>
+      <a href="budaya.html"    class="nav-link"         data-id="Budaya"    data-en="Culture">Budaya</a>
+      <a href="kuliner.html"   class="nav-link"         data-id="Kuliner"   data-en="Cuisine">Kuliner</a>
+      <a href="destinasi.html" class="nav-link"         data-id="Wisata"    data-en="Tourism">Wisata</a>
+      <a href="teknologi.html" class="nav-link"         data-id="Teknologi" data-en="Technology">Teknologi</a>
+      <a href="peta.html"      class="nav-link"         data-id="Peta"      data-en="Map">Peta</a>
+    </div>
 
-      <button onclick="toggleLanguage()" class="px-6 py-3 border border-amber-400 rounded-3xl text-sm hover:bg-amber-400 hover:text-black transition-all">
-        EN
-      </button>
+    <div class="lang-toggle" id="langToggle">
+      <button id="btnID" class="active" onclick="setLang('id')">ID</button>
+      <div class="divider"></div>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero-bg min-h-[90vh] flex items-center relative">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight reveal">
-        Sejarah<br>
-        <span class="text-amber-400">Yogyakarta</span>
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal mb-6"
+         data-id="Yogyakarta · Sejak 1755"
+         data-en="Yogyakarta · Since 1755">
+        Yogyakarta · Sejak 1755
+      </p>
+      <span class="gold-rule reveal" style="transition-delay:100ms; margin-bottom:1.5rem; display:block"></span>
+      <h1 class="display reveal" style="transition-delay:200ms"
+          data-id="Sejarah<br><span style='color:var(--gold)'>Yogyakarta</span>"
+          data-en="History of<br><span style='color:var(--gold)'>Yogyakarta</span>">
+        Sejarah<br><span style="color:var(--gold)">Yogyakarta</span>
       </h1>
-      <p class="mt-6 text-xl text-white/80 max-w-2xl mx-auto reveal" style="transition-delay: 200ms">
+      <p class="reveal mt-8 text-white/65 text-lg leading-relaxed max-w-2xl mx-auto"
+         style="transition-delay:380ms; font-weight:300"
+         data-id="Lahir dari perjanjian besar, menjadi saksi kemerdekaan, dan terus hidup hingga hari ini."
+         data-en="Born from a great treaty, witness to independence, and alive to this day.">
         Lahir dari perjanjian besar, menjadi saksi kemerdekaan, dan terus hidup hingga hari ini.
       </p>
     </div>
   </section>
 
   <!-- MAIN CONTENT -->
-  <section class="py-20 bg-[#0a0704]">
-    <div class="max-w-4xl mx-auto px-6">
-      
-      <!-- Introduction -->
-      <div class="prose prose-invert max-w-none reveal">
-        <p class="text-lg text-white/80 leading-relaxed">
-          Yogyakarta secara resmi berdiri pada tahun <strong>1755</strong> melalui Perjanjian Giyanti yang membagi Kerajaan Mataram Islam menjadi dua kerajaan: Kasunanan Surakarta dan Kasultanan Ngayogyakarta Hadiningrat.
-        </p>
-      </div>
+  <section class="py-24 bg-[#08070a]">
+    <div class="max-w-3xl mx-auto px-6">
+
+      <!-- Intro -->
+      <p class="text-lg text-white/70 leading-relaxed reveal"
+         data-id="Yogyakarta secara resmi berdiri pada tahun <strong class='text-white'>1755</strong> melalui Perjanjian Giyanti yang membagi Kerajaan Mataram Islam menjadi dua: Kasunanan Surakarta dan Kasultanan Ngayogyakarta Hadiningrat."
+         data-en="Yogyakarta was officially established in <strong class='text-white'>1755</strong> through the Treaty of Giyanti, which divided the Islamic Mataram Kingdom into two: the Sunanate of Surakarta and the Sultanate of Ngayogyakarta Hadiningrat.">
+        Yogyakarta secara resmi berdiri pada tahun <strong class="text-white">1755</strong> melalui Perjanjian Giyanti yang membagi Kerajaan Mataram Islam menjadi dua: Kasunanan Surakarta dan Kasultanan Ngayogyakarta Hadiningrat.
+      </p>
 
       <!-- Timeline -->
-      <div class="mt-20">
-        <h2 class="text-3xl font-serif font-semibold mb-10 text-center reveal">Perjalanan Sejarah</h2>
-        
-        <div class="space-y-16">
+      <div class="mt-24">
+        <div class="text-center mb-16 reveal">
+          <p class="eyebrow mb-3" data-id="Linimasa" data-en="Timeline">Linimasa</p>
+          <h2 class="font-['Montserrat'] text-4xl md:text-5xl font-bold"
+              data-id="Perjalanan Sejarah" data-en="Historical Journey">
+            Perjalanan Sejarah
+          </h2>
+        </div>
+
+        <div class="space-y-0">
+
           <!-- Item 1 -->
-          <div class="flex gap-8 reveal">
-            <div class="w-20 text-right">
-              <div class="text-amber-400 font-bold">1755</div>
+          <div class="flex gap-10 reveal">
+            <div class="w-24 shrink-0 text-right pt-1">
+              <span class="timeline-year">1755</span>
             </div>
-            <div class="flex-1 border-l-2 border-amber-400/30 pl-8 relative">
-              <div class="timeline-dot absolute -left-[9px] top-1.5 rounded-full"></div>
-              <h3 class="text-xl font-semibold">Perjanjian Giyanti &amp; Pendirian Keraton</h3>
-              <p class="text-white/70 mt-3">
+            <div class="flex-1 pl-10 relative pb-16">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <h3 class="text-xl font-semibold mb-3"
+                  data-id="Perjanjian Giyanti &amp; Pendirian Keraton"
+                  data-en="Treaty of Giyanti &amp; Founding of the Palace">
+                Perjanjian Giyanti &amp; Pendirian Keraton
+              </h3>
+              <p class="text-white/60 leading-relaxed text-sm"
+                 data-id="Pangeran Mangkubumi dinobatkan sebagai Sri Sultan Hamengku Buwono I dan mendirikan Keraton Yogyakarta sebagai pusat pemerintahan dan kebudayaan Jawa."
+                 data-en="Prince Mangkubumi was crowned as Sri Sultan Hamengku Buwono I and established the Yogyakarta Palace as the center of Javanese governance and culture.">
                 Pangeran Mangkubumi dinobatkan sebagai Sri Sultan Hamengku Buwono I dan mendirikan Keraton Yogyakarta sebagai pusat pemerintahan dan kebudayaan Jawa.
               </p>
             </div>
           </div>
 
           <!-- Item 2 -->
-          <div class="flex gap-8 reveal">
-            <div class="w-20 text-right">
-              <div class="text-amber-400 font-bold">1945 - 1949</div>
+          <div class="flex gap-10 reveal">
+            <div class="w-24 shrink-0 text-right pt-1">
+              <span class="timeline-year" style="font-size:1.1rem">1825–1830</span>
             </div>
-            <div class="flex-1 border-l-2 border-amber-400/30 pl-8 relative">
-              <div class="timeline-dot absolute -left-[9px] top-1.5 rounded-full"></div>
-              <h3 class="text-xl font-semibold">Ibu Kota Republik Indonesia</h3>
-              <p class="text-white/70 mt-3">
-                Yogyakarta menjadi ibu kota sementara Republik Indonesia saat Jakarta diduduki Belanda. Sri Sultan Hamengku Buwono IX dan Paku Alam VIII mendukung penuh perjuangan kemerdekaan.
+            <div class="flex-1 pl-10 relative pb-16">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <h3 class="text-xl font-semibold mb-3"
+                  data-id="Perang Diponegoro"
+                  data-en="Diponegoro War">
+                Perang Diponegoro
+              </h3>
+              <p class="text-white/60 leading-relaxed text-sm"
+                 data-id="Pangeran Diponegoro memimpin perlawanan besar melawan penjajah Belanda selama lima tahun. Perang ini menjadi salah satu konflik paling berdarah di sejarah Nusantara dan meninggalkan semangat perlawanan yang melegenda."
+                 data-en="Prince Diponegoro led a major resistance against Dutch colonizers for five years. This war became one of the bloodiest conflicts in Nusantara history and left a legendary spirit of resistance.">
+                Pangeran Diponegoro memimpin perlawanan besar melawan penjajah Belanda selama lima tahun. Perang ini menjadi salah satu konflik paling berdarah di sejarah Nusantara dan meninggalkan semangat perlawanan yang melegenda.
               </p>
             </div>
           </div>
 
           <!-- Item 3 -->
-          <div class="flex gap-8 reveal">
-            <div class="w-20 text-right">
-              <div class="text-amber-400 font-bold">1950</div>
+          <div class="flex gap-10 reveal">
+            <div class="w-24 shrink-0 text-right pt-1">
+              <span class="timeline-year" style="font-size:1.1rem">1945–1949</span>
             </div>
-            <div class="flex-1 border-l-2 border-amber-400/30 pl-8 relative">
-              <div class="timeline-dot absolute -left-[9px] top-1.5 rounded-full"></div>
-              <h3 class="text-xl font-semibold">Daerah Istimewa Yogyakarta</h3>
-              <p class="text-white/70 mt-3">
-                Yogyakarta resmi menjadi Daerah Istimewa dengan Sultan sebagai Gubernur seumur hidup — status yang masih berlaku hingga saat ini.
+            <div class="flex-1 pl-10 relative pb-16">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <h3 class="text-xl font-semibold mb-3"
+                  data-id="Ibu Kota Republik Indonesia"
+                  data-en="Capital of the Republic of Indonesia">
+                Ibu Kota Republik Indonesia
+              </h3>
+              <p class="text-white/60 leading-relaxed text-sm"
+                 data-id="Yogyakarta menjadi ibu kota sementara saat Jakarta diduduki Belanda. Sri Sultan Hamengku Buwono IX dan Paku Alam VIII mendukung penuh perjuangan kemerdekaan dengan jiwa dan harta."
+                 data-en="Yogyakarta became the temporary capital when Jakarta was occupied by the Dutch. Sri Sultan Hamengku Buwono IX and Paku Alam VIII fully supported the independence struggle with their lives and wealth.">
+                Yogyakarta menjadi ibu kota sementara saat Jakarta diduduki Belanda. Sri Sultan Hamengku Buwono IX dan Paku Alam VIII mendukung penuh perjuangan kemerdekaan dengan jiwa dan harta.
               </p>
             </div>
           </div>
+
+          <!-- Item 4 -->
+          <div class="flex gap-10 reveal">
+            <div class="w-24 shrink-0 text-right pt-1">
+              <span class="timeline-year">1950</span>
+            </div>
+            <div class="flex-1 pl-10 relative pb-16">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <h3 class="text-xl font-semibold mb-3"
+                  data-id="Daerah Istimewa Yogyakarta"
+                  data-en="Special Region of Yogyakarta">
+                Daerah Istimewa Yogyakarta
+              </h3>
+              <p class="text-white/60 leading-relaxed text-sm"
+                 data-id="Yogyakarta resmi menjadi Daerah Istimewa dengan Sultan sebagai Gubernur seumur hidup — status unik yang mencerminkan pengakuan atas peran besar keraton dalam perjuangan bangsa."
+                 data-en="Yogyakarta officially became a Special Region with the Sultan as governor for life — a unique status reflecting recognition of the palace's great role in the nation's struggle.">
+                Yogyakarta resmi menjadi Daerah Istimewa dengan Sultan sebagai Gubernur seumur hidup — status unik yang mencerminkan pengakuan atas peran besar keraton dalam perjuangan bangsa.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 5 (no pb, last item) -->
+          <div class="flex gap-10 reveal">
+            <div class="w-24 shrink-0 text-right pt-1">
+              <span class="timeline-year">Kini</span>
+            </div>
+            <div class="flex-1 pl-10 relative">
+              <div class="timeline-dot"></div>
+              <h3 class="text-xl font-semibold mb-3"
+                  data-id="Kota Pelajar &amp; Digital"
+                  data-en="City of Students &amp; Digital Innovation">
+                Kota Pelajar &amp; Digital
+              </h3>
+              <p class="text-white/60 leading-relaxed text-sm"
+                 data-id="Dengan ratusan perguruan tinggi dan ekosistem startup yang berkembang pesat, Yogyakarta kini menjadi salah satu pusat talenta digital terbesar di Indonesia."
+                 data-en="With hundreds of universities and a rapidly growing startup ecosystem, Yogyakarta is now one of the largest digital talent hubs in Indonesia.">
+                Dengan ratusan perguruan tinggi dan ekosistem startup yang berkembang pesat, Yogyakarta kini menjadi salah satu pusat talenta digital terbesar di Indonesia.
+              </p>
+            </div>
+          </div>
+
         </div>
       </div>
 
-      <!-- Additional Info -->
-      <div class="mt-24 glass rounded-3xl p-10 reveal">
-        <h3 class="text-2xl font-semibold mb-6">Sri Sultan Hamengku Buwono I</h3>
-        <p class="text-white/80 leading-relaxed">
-          Pendiri Kasultanan Yogyakarta yang visioner. Beliau tidak hanya mendirikan keraton, tetapi juga membangun fondasi kebudayaan Jawa yang kuat dan harmonis dengan nilai-nilai Islam.
+      <!-- Sultan Card -->
+      <div class="mt-24 glass rounded-2xl p-10 reveal">
+        <p class="eyebrow mb-4" data-id="Tokoh Pendiri" data-en="Founding Figure">Tokoh Pendiri</p>
+        <h3 class="font-['Montserrat'] text-3xl font-bold mb-4"
+            data-id="Sri Sultan Hamengku Buwono I"
+            data-en="Sri Sultan Hamengku Buwono I">
+          Sri Sultan Hamengku Buwono I
+        </h3>
+        <p class="text-white/65 leading-relaxed text-sm"
+           data-id="Pendiri Kasultanan Yogyakarta yang visioner. Beliau tidak hanya mendirikan keraton, tetapi juga membangun fondasi kebudayaan Jawa yang kuat dan harmonis dengan nilai-nilai Islam — warisan yang masih terasa sampai hari ini."
+           data-en="The visionary founder of the Sultanate of Yogyakarta. He not only established the palace, but also built a strong foundation of Javanese culture in harmony with Islamic values — a legacy still felt to this day.">
+          Pendiri Kasultanan Yogyakarta yang visioner. Beliau tidak hanya mendirikan keraton, tetapi juga membangun fondasi kebudayaan Jawa yang kuat dan harmonis dengan nilai-nilai Islam — warisan yang masih terasa sampai hari ini.
         </p>
       </div>
 
@@ -174,16 +358,41 @@
 
   <script src="js/main.js"></script>
   <script>
-    // Reveal Animation
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Hero bg ──
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('load', () => heroBg.classList.add('loaded'));
+
+    // ── Reveal ──
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting)
           setTimeout(() => entry.target.classList.add('visible'), i * 100);
-        }
       });
-    }, { threshold: 0.15 });
-
+    }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Language Toggle ──
+    let currentLang = localStorage.getItem('lang') || 'id';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('btnID').classList.toggle('active', lang === 'id');
+      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-id][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function setLang(lang) { applyLang(lang); }
+
+    applyLang(currentLang);
   </script>
 </body>
 </html>
